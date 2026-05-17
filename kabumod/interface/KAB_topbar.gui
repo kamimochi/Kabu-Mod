@@ -1,0 +1,47 @@
+guiTypes = {
+
+
+	containerWindowType = {
+		name = "kab_topbar_rotation_container"
+		position = { x = 0 y = 0 }
+		size = { width = 1920 height = 1080 }
+		Orientation = UPPER_LEFT
+		clipping = yes
+
+		containerWindowType = {
+			name = "kab_topbar_rotation_containerin"
+			position = { x = 967 y = 4 }
+			size = { width = 56 height = 28 }
+			Orientation = UPPER_LEFT
+			clipping = yes
+			moveable = no
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_generic_bg_1"
+			}
+
+			iconType = {
+				name = "rotation_var_icon"
+				position = { x = -8 y = 8 }
+				spriteType = "GFX_KAB_rotation"
+				alwaystransparent = yes
+				scale = 0.4
+			}
+
+			instantTextboxType = {
+				name = "rotation_var_value"
+				position = { x = 39 y = 5 }
+				textureFile = ""
+				font = "hoi_18mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "KAB_NUM_OF_ROTATION_VAR"
+				maxWidth = 30
+				maxHeight = 24
+				fixedsize = yes
+				format = left
+				alwaystransparent = yes
+			}
+		}
+	}
+}

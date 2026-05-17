@@ -1,0 +1,828 @@
+scripted_gui = {
+
+	kab_create_contraption_ui = { # common\decisions\categories\KAB_categories.txt にある
+		context_type = decision_category
+		window_name = "kab_create_contraption_window" # interface\kab_create_scripted_gui.gui にある
+
+		triggers = {
+			# --- 各スロットのボタン・ハイライト制御 ---
+			slot_1_button_visible = { NOT = { has_country_flag = kab_selecting_slot_1 } }
+			slot_1_button_selected_visible = { has_country_flag = kab_selecting_slot_1 }
+
+			slot_2_button_visible = { NOT = { has_country_flag = kab_selecting_slot_2 } }
+			slot_2_button_selected_visible = { has_country_flag = kab_selecting_slot_2 }
+
+			slot_3_button_visible = { NOT = { has_country_flag = kab_selecting_slot_3 } }
+			slot_3_button_selected_visible = { has_country_flag = kab_selecting_slot_3 }
+
+			slot_4_button_visible = { NOT = { has_country_flag = kab_selecting_slot_4 } }
+			slot_4_button_selected_visible = { has_country_flag = kab_selecting_slot_4 }
+
+			selection_list_bg_visible = { # 効いてない
+				OR = {
+					has_country_flag = kab_selecting_slot_1
+					has_country_flag = kab_selecting_slot_2
+					has_country_flag = kab_selecting_slot_3
+					has_country_flag = kab_selecting_slot_4
+				}
+			}
+
+			# スロット内のアイコン表示制限
+			slot_1_vertical_farm_icon_visible = { has_country_flag = kab_slot_1_has_vertical_farm }
+			slot_1_chocolate_factory_icon_visible = { has_country_flag = kab_slot_1_has_chocolate_factory }
+			slot_1_iron_refinery_icon_visible = { has_country_flag = kab_slot_1_has_iron_refinery }
+			slot_1_gold_refinery_icon_visible = { has_country_flag = kab_slot_1_has_gold_refinery }
+			slot_1_tree_farm_icon_visible = { has_country_flag = kab_slot_1_has_tree_farm }
+			slot_1_trap_tower_icon_visible = { has_country_flag = kab_slot_1_has_trap_tower }
+			slot_1_guardian_trap_icon_visible = { has_country_flag = kab_slot_1_has_guardian_trap }
+			slot_1_track_layer_icon_visible = { has_country_flag = kab_slot_1_has_track_layer }
+			slot_1_quarry_icon_visible = { has_country_flag = kab_slot_1_has_quarry }
+			slot_1_precision_mechanism_factory_icon_visible = { has_country_flag = kab_slot_1_has_precision_mechanism_factory }
+			slot_1_lava_generator_icon_visible = { has_country_flag = kab_slot_1_has_lava_generator }
+			slot_1_cloud_trolley_icon_visible = { has_country_flag = kab_slot_1_has_cloud_trolley }
+
+			slot_2_vertical_farm_icon_visible = { has_country_flag = kab_slot_2_has_vertical_farm }
+			slot_2_chocolate_factory_icon_visible = { has_country_flag = kab_slot_2_has_chocolate_factory }
+			slot_2_iron_refinery_icon_visible = { has_country_flag = kab_slot_2_has_iron_refinery }
+			slot_2_gold_refinery_icon_visible = { has_country_flag = kab_slot_2_has_gold_refinery }
+			slot_2_tree_farm_icon_visible = { has_country_flag = kab_slot_2_has_tree_farm }
+			slot_2_trap_tower_icon_visible = { has_country_flag = kab_slot_2_has_trap_tower }
+			slot_2_guardian_trap_icon_visible = { has_country_flag = kab_slot_2_has_guardian_trap }
+			slot_2_track_layer_icon_visible = { has_country_flag = kab_slot_2_has_track_layer }
+			slot_2_quarry_icon_visible = { has_country_flag = kab_slot_2_has_quarry }
+			slot_2_precision_mechanism_factory_icon_visible = { has_country_flag = kab_slot_2_has_precision_mechanism_factory }
+			slot_2_lava_generator_icon_visible = { has_country_flag = kab_slot_2_has_lava_generator }
+			slot_2_cloud_trolley_icon_visible = { has_country_flag = kab_slot_2_has_cloud_trolley }
+
+			slot_3_vertical_farm_icon_visible = { has_country_flag = kab_slot_3_has_vertical_farm }
+			slot_3_chocolate_factory_icon_visible = { has_country_flag = kab_slot_3_has_chocolate_factory }
+			slot_3_iron_refinery_icon_visible = { has_country_flag = kab_slot_3_has_iron_refinery }
+			slot_3_gold_refinery_icon_visible = { has_country_flag = kab_slot_3_has_gold_refinery }
+			slot_3_tree_farm_icon_visible = { has_country_flag = kab_slot_3_has_tree_farm }
+			slot_3_trap_tower_icon_visible = { has_country_flag = kab_slot_3_has_trap_tower }
+			slot_3_guardian_trap_icon_visible = { has_country_flag = kab_slot_3_has_guardian_trap }
+			slot_3_track_layer_icon_visible = { has_country_flag = kab_slot_3_has_track_layer }
+			slot_3_quarry_icon_visible = { has_country_flag = kab_slot_3_has_quarry }
+			slot_3_precision_mechanism_factory_icon_visible = { has_country_flag = kab_slot_3_has_precision_mechanism_factory }
+			slot_3_lava_generator_icon_visible = { has_country_flag = kab_slot_3_has_lava_generator }
+			slot_3_cloud_trolley_icon_visible = { has_country_flag = kab_slot_3_has_cloud_trolley }
+
+			slot_4_vertical_farm_icon_visible = { has_country_flag = kab_slot_4_has_vertical_farm }
+			slot_4_chocolate_factory_icon_visible = { has_country_flag = kab_slot_4_has_chocolate_factory }
+			slot_4_iron_refinery_icon_visible = { has_country_flag = kab_slot_4_has_iron_refinery }
+			slot_4_gold_refinery_icon_visible = { has_country_flag = kab_slot_4_has_gold_refinery }
+			slot_4_tree_farm_icon_visible = { has_country_flag = kab_slot_4_has_tree_farm }
+			slot_4_trap_tower_icon_visible = { has_country_flag = kab_slot_4_has_trap_tower }
+			slot_4_guardian_trap_icon_visible = { has_country_flag = kab_slot_4_has_guardian_trap }
+			slot_4_track_layer_icon_visible = { has_country_flag = kab_slot_4_has_track_layer }
+			slot_4_quarry_icon_visible = { has_country_flag = kab_slot_4_has_quarry }
+			slot_4_precision_mechanism_factory_icon_visible = { has_country_flag = kab_slot_4_has_precision_mechanism_factory }
+			slot_4_lava_generator_icon_visible = { has_country_flag = kab_slot_4_has_lava_generator }
+			slot_4_cloud_trolley_icon_visible = { has_country_flag = kab_slot_4_has_cloud_trolley }
+
+			# 選択肢ボタンの表示制御
+			# 1. 立体農場
+			select_contraption_button_1_visible = {
+				OR = {
+					has_country_flag = kab_selecting_slot_1
+					has_country_flag = kab_selecting_slot_2
+					has_country_flag = kab_selecting_slot_3
+					has_country_flag = kab_selecting_slot_4
+				}
+				NOT = { has_country_flag = kab_has_vertical_farm }
+			}
+			select_contraption_icon_1_disabled_visible = {
+				OR = {
+					has_country_flag = kab_selecting_slot_1
+					has_country_flag = kab_selecting_slot_2
+					has_country_flag = kab_selecting_slot_3
+					has_country_flag = kab_selecting_slot_4
+				}
+				has_country_flag = kab_has_vertical_farm
+			}
+
+			# 2. チョコレート工場
+			select_contraption_button_2_visible = {
+				OR = {
+					has_country_flag = kab_selecting_slot_1
+					has_country_flag = kab_selecting_slot_2
+					has_country_flag = kab_selecting_slot_3
+					has_country_flag = kab_selecting_slot_4
+				}
+				NOT = { has_country_flag = kab_has_chocolate_factory }
+			}
+			select_contraption_icon_2_disabled_visible = {
+				OR = {
+					has_country_flag = kab_selecting_slot_1
+					has_country_flag = kab_selecting_slot_2
+					has_country_flag = kab_selecting_slot_3
+					has_country_flag = kab_selecting_slot_4
+				}
+				has_country_flag = kab_has_chocolate_factory
+			}
+
+			# 3. 鉄精製所
+			select_contraption_button_3_visible = {
+				OR = {
+					has_country_flag = kab_selecting_slot_1
+					has_country_flag = kab_selecting_slot_2
+					has_country_flag = kab_selecting_slot_3
+					has_country_flag = kab_selecting_slot_4
+				}
+				NOT = { has_country_flag = kab_has_iron_refinery }
+			}
+			select_contraption_icon_3_disabled_visible = {
+				OR = {
+					has_country_flag = kab_selecting_slot_1
+					has_country_flag = kab_selecting_slot_2
+					has_country_flag = kab_selecting_slot_3
+					has_country_flag = kab_selecting_slot_4
+				}
+				has_country_flag = kab_has_iron_refinery
+			}
+
+			# 4. 金精製所
+			select_contraption_button_4_visible = {
+				OR = {
+					has_country_flag = kab_selecting_slot_1
+					has_country_flag = kab_selecting_slot_2
+					has_country_flag = kab_selecting_slot_3
+					has_country_flag = kab_selecting_slot_4
+				}
+				NOT = { has_country_flag = kab_has_gold_refinery }
+			}
+			select_contraption_icon_4_disabled_visible = {
+				OR = {
+					has_country_flag = kab_selecting_slot_1
+					has_country_flag = kab_selecting_slot_2
+					has_country_flag = kab_selecting_slot_3
+					has_country_flag = kab_selecting_slot_4
+				}
+				has_country_flag = kab_has_gold_refinery
+			}
+
+			# 5. クアーリー
+			select_contraption_button_5_visible = {
+				OR = {
+					has_country_flag = kab_selecting_slot_1
+					has_country_flag = kab_selecting_slot_2
+					has_country_flag = kab_selecting_slot_3
+					has_country_flag = kab_selecting_slot_4
+				}
+				NOT = { has_country_flag = kab_has_quarry }
+			}
+			select_contraption_icon_5_unavailable_visible = {
+				OR = {
+					has_country_flag = kab_has_quarry
+					AND = {
+						NOT = { has_country_flag = kab_selecting_slot_1 }
+						NOT = { has_country_flag = kab_selecting_slot_2 }
+						NOT = { has_country_flag = kab_selecting_slot_3 }
+						NOT = { has_country_flag = kab_selecting_slot_4 }
+					}
+				}
+			}
+
+			# 6. 植林場
+			select_contraption_button_6_visible = {
+				OR = {
+					has_country_flag = kab_selecting_slot_1
+					has_country_flag = kab_selecting_slot_2
+					has_country_flag = kab_selecting_slot_3
+					has_country_flag = kab_selecting_slot_4
+				}
+				NOT = { has_country_flag = kab_has_tree_farm }
+			}
+			select_contraption_icon_6_unavailable_visible = {
+				OR = {
+					has_country_flag = kab_has_tree_farm
+					AND = {
+						NOT = { has_country_flag = kab_selecting_slot_1 }
+						NOT = { has_country_flag = kab_selecting_slot_2 }
+						NOT = { has_country_flag = kab_selecting_slot_3 }
+						NOT = { has_country_flag = kab_selecting_slot_4 }
+					}
+				}
+			}
+
+			# 7. 天空トラップタワー
+			select_contraption_button_7_visible = {
+				OR = {
+					has_country_flag = kab_selecting_slot_1
+					has_country_flag = kab_selecting_slot_2
+					has_country_flag = kab_selecting_slot_3
+					has_country_flag = kab_selecting_slot_4
+				}
+				NOT = { has_country_flag = kab_has_trap_tower }
+			}
+			select_contraption_icon_7_unavailable_visible = {
+				OR = {
+					has_country_flag = kab_has_trap_tower
+					AND = {
+						NOT = { has_country_flag = kab_selecting_slot_1 }
+						NOT = { has_country_flag = kab_selecting_slot_2 }
+						NOT = { has_country_flag = kab_selecting_slot_3 }
+						NOT = { has_country_flag = kab_selecting_slot_4 }
+					}
+				}
+			}
+
+			# 8. 自走式線路敷設・掘削装置　「そして殺す」
+			select_contraption_button_8_visible = {
+				OR = {
+					has_country_flag = kab_selecting_slot_1
+					has_country_flag = kab_selecting_slot_2
+					has_country_flag = kab_selecting_slot_3
+					has_country_flag = kab_selecting_slot_4
+				}
+				NOT = { has_country_flag = kab_has_track_layer }
+			}
+			select_contraption_icon_8_unavailable_visible = {
+				OR = {
+					has_country_flag = kab_has_track_layer
+					AND = {
+						NOT = { has_country_flag = kab_selecting_slot_1 }
+						NOT = { has_country_flag = kab_selecting_slot_2 }
+						NOT = { has_country_flag = kab_selecting_slot_3 }
+						NOT = { has_country_flag = kab_selecting_slot_4 }
+					}
+				}
+			}
+
+			# 9. ガーディアントラップタワー
+			select_contraption_button_9_visible = {
+				OR = {
+					has_country_flag = kab_selecting_slot_1
+					has_country_flag = kab_selecting_slot_2
+					has_country_flag = kab_selecting_slot_3
+					has_country_flag = kab_selecting_slot_4
+				}
+				NOT = { has_country_flag = kab_has_guardian_trap }
+			}
+			select_contraption_icon_9_unavailable_visible = {
+				OR = {
+					has_country_flag = kab_has_guardian_trap
+					AND = {
+						NOT = { has_country_flag = kab_selecting_slot_1 }
+						NOT = { has_country_flag = kab_selecting_slot_2 }
+						NOT = { has_country_flag = kab_selecting_slot_3 }
+						NOT = { has_country_flag = kab_selecting_slot_4 }
+					}
+				}
+			}
+
+			# 10. 溶岩製造所
+			select_contraption_button_10_visible = {
+				OR = {
+					has_country_flag = kab_selecting_slot_1
+					has_country_flag = kab_selecting_slot_2
+					has_country_flag = kab_selecting_slot_3
+					has_country_flag = kab_selecting_slot_4
+				}
+				NOT = { has_country_flag = kab_has_lava_generator }
+			}
+			select_contraption_icon_10_unavailable_visible = {
+				OR = {
+					has_country_flag = kab_has_lava_generator
+					AND = {
+						NOT = { has_country_flag = kab_selecting_slot_1 }
+						NOT = { has_country_flag = kab_selecting_slot_2 }
+						NOT = { has_country_flag = kab_selecting_slot_3 }
+						NOT = { has_country_flag = kab_selecting_slot_4 }
+					}
+				}
+			}
+
+			# 11. 精密加工場
+			select_contraption_button_11_visible = {
+				OR = {
+					has_country_flag = kab_selecting_slot_1
+					has_country_flag = kab_selecting_slot_2
+					has_country_flag = kab_selecting_slot_3
+					has_country_flag = kab_selecting_slot_4
+				}
+				NOT = { has_country_flag = kab_has_precision_mechanism_factory }
+			}
+			select_contraption_icon_11_unavailable_visible = {
+				OR = {
+					has_country_flag = kab_has_precision_mechanism_factory
+					AND = {
+						NOT = { has_country_flag = kab_selecting_slot_1 }
+						NOT = { has_country_flag = kab_selecting_slot_2 }
+						NOT = { has_country_flag = kab_selecting_slot_3 }
+						NOT = { has_country_flag = kab_selecting_slot_4 }
+					}
+				}
+			}
+
+			# 12. 雲トロッコ
+			select_contraption_button_12_visible = {
+				OR = {
+					has_country_flag = kab_selecting_slot_1
+					has_country_flag = kab_selecting_slot_2
+					has_country_flag = kab_selecting_slot_3
+					has_country_flag = kab_selecting_slot_4
+				}
+				NOT = { has_country_flag = kab_has_cloud_trolley }
+			}
+			select_contraption_icon_12_unavailable_visible = {
+				OR = {
+					has_country_flag = kab_has_cloud_trolley
+					AND = {
+						NOT = { has_country_flag = kab_selecting_slot_1 }
+						NOT = { has_country_flag = kab_selecting_slot_2 }
+						NOT = { has_country_flag = kab_selecting_slot_3 }
+						NOT = { has_country_flag = kab_selecting_slot_4 }
+					}
+				}
+			}
+		}
+
+		effects = {
+			# スロット選択時の処理
+			slot_1_button_click = {
+				clr_country_flag = kab_selecting_slot_2
+				clr_country_flag = kab_selecting_slot_3
+				clr_country_flag = kab_selecting_slot_4
+				set_country_flag = kab_selecting_slot_1
+			}
+			# 選択中スロットの再クリック（キャンセル）
+			slot_1_button_selected_click = {
+				clr_country_flag = kab_selecting_slot_1
+			}
+
+			slot_2_button_click = {
+				clr_country_flag = kab_selecting_slot_1
+				clr_country_flag = kab_selecting_slot_3
+				clr_country_flag = kab_selecting_slot_4
+				set_country_flag = kab_selecting_slot_2
+			}
+			slot_2_button_selected_click = {
+				clr_country_flag = kab_selecting_slot_2
+			}
+
+			slot_3_button_click = {
+				clr_country_flag = kab_selecting_slot_1
+				clr_country_flag = kab_selecting_slot_2
+				clr_country_flag = kab_selecting_slot_4
+				set_country_flag = kab_selecting_slot_3
+			}
+			slot_3_button_selected_click = {
+				clr_country_flag = kab_selecting_slot_3
+			}
+
+			slot_4_button_click = {
+				clr_country_flag = kab_selecting_slot_1
+				clr_country_flag = kab_selecting_slot_2
+				clr_country_flag = kab_selecting_slot_3
+				set_country_flag = kab_selecting_slot_4
+			}
+			slot_4_button_selected_click = {
+				clr_country_flag = kab_selecting_slot_4
+			}
+
+			# (キャンセル用) 透明な背景クリック時
+			selection_cancel_bg_click = {
+				clr_country_flag = kab_selecting_slot_1
+				clr_country_flag = kab_selecting_slot_2
+				clr_country_flag = kab_selecting_slot_3
+				clr_country_flag = kab_selecting_slot_4
+			}
+
+			select_contraption_button_1_click = {
+				# 立体農場を選ぶ
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_1 }
+					set_country_flag = kab_slot_1_has_vertical_farm
+					add_dynamic_modifier = {
+						modifier = KAB_create_vertical_farm_dm
+						days = -1
+					}
+					remove_ideas = The_Fruit_of_Grisaia
+					clr_country_flag = kab_selecting_slot_1
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_2 }
+					set_country_flag = kab_slot_2_has_vertical_farm
+					add_dynamic_modifier = {
+						modifier = KAB_create_vertical_farm_dm
+						days = -1
+					}
+					remove_ideas = The_Fruit_of_Grisaia
+					clr_country_flag = kab_selecting_slot_2
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_3 }
+					set_country_flag = kab_slot_3_has_vertical_farm
+					add_dynamic_modifier = {
+						modifier = KAB_create_vertical_farm_dm
+						days = -1
+					}
+					remove_ideas = The_Fruit_of_Grisaia
+					clr_country_flag = kab_selecting_slot_3
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_4 }
+					set_country_flag = kab_slot_4_has_vertical_farm
+					add_dynamic_modifier = {
+						modifier = KAB_create_vertical_farm_dm
+						days = -1
+					}
+					remove_ideas = The_Fruit_of_Grisaia
+					clr_country_flag = kab_selecting_slot_4
+				}
+
+				set_country_flag = kab_has_vertical_farm
+
+				if = {
+					limit = {
+						NOT = { has_country_flag = kab_selecting_slot_1 }
+						NOT = { has_country_flag = kab_selecting_slot_2 }
+						NOT = { has_country_flag = kab_selecting_slot_3 }
+						NOT = { has_country_flag = kab_selecting_slot_4 }
+					}
+					set_variable = { kab_list_y_position = -1000 }
+				}
+			}
+
+			select_contraption_button_2_click = {
+				# チョコレート工場を選ぶ
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_1 }
+					set_country_flag = kab_slot_1_has_chocolate_factory
+					add_dynamic_modifier = {
+						modifier = KAB_create_chocolate_factory_dm
+						days = -1
+					}
+					remove_ideas = Key_of_the_Kings_Law
+					clr_country_flag = kab_selecting_slot_1
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_2 }
+					set_country_flag = kab_slot_2_has_chocolate_factory
+					add_dynamic_modifier = {
+						modifier = KAB_create_chocolate_factory_dm
+						days = -1
+					}
+					remove_ideas = Key_of_the_Kings_Law
+					clr_country_flag = kab_selecting_slot_2
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_3 }
+					set_country_flag = kab_slot_3_has_chocolate_factory
+					add_dynamic_modifier = {
+						modifier = KAB_create_chocolate_factory_dm
+						days = -1
+					}
+					remove_ideas = Key_of_the_Kings_Law
+					clr_country_flag = kab_selecting_slot_3
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_4 }
+					set_country_flag = kab_slot_4_has_chocolate_factory
+					add_dynamic_modifier = {
+						modifier = KAB_create_chocolate_factory_dm
+						days = -1
+					}
+					remove_ideas = Key_of_the_Kings_Law
+					clr_country_flag = kab_selecting_slot_4
+				}
+
+				set_country_flag = kab_has_chocolate_factory
+			}
+
+			select_contraption_button_3_click = {
+				# 鉄精製所を選ぶ
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_1 }
+					set_country_flag = kab_slot_1_has_iron_refinery
+					clr_country_flag = kab_selecting_slot_1
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_2 }
+					set_country_flag = kab_slot_2_has_iron_refinery
+					clr_country_flag = kab_selecting_slot_2
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_3 }
+					set_country_flag = kab_slot_3_has_iron_refinery
+					clr_country_flag = kab_selecting_slot_3
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_4 }
+					set_country_flag = kab_slot_4_has_iron_refinery
+					clr_country_flag = kab_selecting_slot_4
+				}
+
+				set_country_flag = kab_has_iron_refinery
+			}
+
+			select_contraption_button_4_click = {
+				# 金精製所を選ぶ
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_1 }
+					set_country_flag = kab_slot_1_has_gold_refinery
+					clr_country_flag = kab_selecting_slot_1
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_2 }
+					set_country_flag = kab_slot_2_has_gold_refinery
+					clr_country_flag = kab_selecting_slot_2
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_3 }
+					set_country_flag = kab_slot_3_has_gold_refinery
+					clr_country_flag = kab_selecting_slot_3
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_4 }
+					set_country_flag = kab_slot_4_has_gold_refinery
+					clr_country_flag = kab_selecting_slot_4
+				}
+
+				set_country_flag = kab_has_gold_refinery
+			}
+
+			select_contraption_button_5_click = {
+				# クアーリーを選ぶ
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_1 }
+					set_country_flag = kab_slot_1_has_quarry
+					clr_country_flag = kab_selecting_slot_1
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_2 }
+					set_country_flag = kab_slot_2_has_quarry
+					clr_country_flag = kab_selecting_slot_2
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_3 }
+					set_country_flag = kab_slot_3_has_quarry
+					clr_country_flag = kab_selecting_slot_3
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_4 }
+					set_country_flag = kab_slot_4_has_quarry
+					clr_country_flag = kab_selecting_slot_4
+				}
+
+				set_country_flag = kab_has_quarry
+			}
+
+			select_contraption_button_6_click = {
+				# 植林場を選ぶ
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_1 }
+					set_country_flag = kab_slot_1_has_tree_farm
+					clr_country_flag = kab_selecting_slot_1
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_2 }
+					set_country_flag = kab_slot_2_has_tree_farm
+					clr_country_flag = kab_selecting_slot_2
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_3 }
+					set_country_flag = kab_slot_3_has_tree_farm
+					clr_country_flag = kab_selecting_slot_3
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_4 }
+					set_country_flag = kab_slot_4_has_tree_farm
+					clr_country_flag = kab_selecting_slot_4
+				}
+
+				set_country_flag = kab_has_tree_farm
+			}
+
+			select_contraption_button_7_click = {
+				# 天空トラップタワーを選ぶ
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_1 }
+					set_country_flag = kab_slot_1_has_trap_tower
+					clr_country_flag = kab_selecting_slot_1
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_2 }
+					set_country_flag = kab_slot_2_has_trap_tower
+					clr_country_flag = kab_selecting_slot_2
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_3 }
+					set_country_flag = kab_slot_3_has_trap_tower
+					clr_country_flag = kab_selecting_slot_3
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_4 }
+					set_country_flag = kab_slot_4_has_trap_tower
+					clr_country_flag = kab_selecting_slot_4
+				}
+
+				set_country_flag = kab_has_trap_tower
+			}
+
+			select_contraption_button_8_click = {
+				# 自走式線路敷設・掘削装置　「そして殺す」を選ぶ
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_1 }
+					set_country_flag = kab_slot_1_has_track_layer
+					clr_country_flag = kab_selecting_slot_1
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_2 }
+					set_country_flag = kab_slot_2_has_track_layer
+					clr_country_flag = kab_selecting_slot_2
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_3 }
+					set_country_flag = kab_slot_3_has_track_layer
+					clr_country_flag = kab_selecting_slot_3
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_4 }
+					set_country_flag = kab_slot_4_has_track_layer
+					clr_country_flag = kab_selecting_slot_4
+				}
+
+				set_country_flag = kab_has_track_layer
+			}
+
+			select_contraption_button_9_click = {
+				# ガーディアントラップタワーを選ぶ
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_1 }
+					set_country_flag = kab_slot_1_has_guardian_trap
+					clr_country_flag = kab_selecting_slot_1
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_2 }
+					set_country_flag = kab_slot_2_has_guardian_trap
+					clr_country_flag = kab_selecting_slot_2
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_3 }
+					set_country_flag = kab_slot_3_has_guardian_trap
+					clr_country_flag = kab_selecting_slot_3
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_4 }
+					set_country_flag = kab_slot_4_has_guardian_trap
+					clr_country_flag = kab_selecting_slot_4
+				}
+
+				set_country_flag = kab_has_guardian_trap
+			}
+
+			select_contraption_button_10_click = {
+				# 溶岩製造所を選ぶ
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_1 }
+					set_country_flag = kab_slot_1_has_lava_generator
+					clr_country_flag = kab_selecting_slot_1
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_2 }
+					set_country_flag = kab_slot_2_has_lava_generator
+					clr_country_flag = kab_selecting_slot_2
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_3 }
+					set_country_flag = kab_slot_3_has_lava_generator
+					clr_country_flag = kab_selecting_slot_3
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_4 }
+					set_country_flag = kab_slot_4_has_lava_generator
+					clr_country_flag = kab_selecting_slot_4
+				}
+
+				set_country_flag = kab_has_lava_generator
+			}
+
+			select_contraption_button_11_click = {
+				# 精密加工場を選ぶ
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_1 }
+					set_country_flag = kab_slot_1_has_precision_mechanism_factory
+					clr_country_flag = kab_selecting_slot_1
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_2 }
+					set_country_flag = kab_slot_2_has_precision_mechanism_factory
+					clr_country_flag = kab_selecting_slot_2
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_3 }
+					set_country_flag = kab_slot_3_has_precision_mechanism_factory
+					clr_country_flag = kab_selecting_slot_3
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_4 }
+					set_country_flag = kab_slot_4_has_precision_mechanism_factory
+					clr_country_flag = kab_selecting_slot_4
+				}
+
+				set_country_flag = kab_has_precision_mechanism_factory
+			}
+
+			select_contraption_button_12_click = {
+				# 雲トロッコを選ぶ
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_1 }
+					set_country_flag = kab_slot_1_has_cloud_trolley
+					clr_country_flag = kab_selecting_slot_1
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_2 }
+					set_country_flag = kab_slot_2_has_cloud_trolley
+					clr_country_flag = kab_selecting_slot_2
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_3 }
+					set_country_flag = kab_slot_3_has_cloud_trolley
+					clr_country_flag = kab_selecting_slot_3
+				}
+				if = {
+					limit = { has_country_flag = kab_selecting_slot_4 }
+					set_country_flag = kab_slot_4_has_cloud_trolley
+					clr_country_flag = kab_selecting_slot_4
+				}
+
+				set_country_flag = kab_has_cloud_trolley
+			}
+
+			# --- 枠から装置を外す（クリックで解除） ---
+			# 立体農場
+			slot_1_vertical_farm_icon_click = { clr_country_flag = kab_slot_1_has_vertical_farm clr_country_flag = kab_has_vertical_farm remove_dynamic_modifier = { modifier = KAB_create_vertical_farm_dm } remove_ideas = The_Fruit_of_Grisaia }
+			slot_2_vertical_farm_icon_click = { clr_country_flag = kab_slot_2_has_vertical_farm clr_country_flag = kab_has_vertical_farm remove_dynamic_modifier = { modifier = KAB_create_vertical_farm_dm } remove_ideas = The_Fruit_of_Grisaia }
+			slot_3_vertical_farm_icon_click = { clr_country_flag = kab_slot_3_has_vertical_farm clr_country_flag = kab_has_vertical_farm remove_dynamic_modifier = { modifier = KAB_create_vertical_farm_dm } remove_ideas = The_Fruit_of_Grisaia }
+			slot_4_vertical_farm_icon_click = { clr_country_flag = kab_slot_4_has_vertical_farm clr_country_flag = kab_has_vertical_farm remove_dynamic_modifier = { modifier = KAB_create_vertical_farm_dm } remove_ideas = The_Fruit_of_Grisaia }
+
+			# チョコレート工場
+			slot_1_chocolate_factory_icon_click = { clr_country_flag = kab_slot_1_has_chocolate_factory clr_country_flag = kab_has_chocolate_factory remove_dynamic_modifier = { modifier = KAB_create_chocolate_factory_dm } remove_ideas = Key_of_the_Kings_Law }
+			slot_2_chocolate_factory_icon_click = { clr_country_flag = kab_slot_2_has_chocolate_factory clr_country_flag = kab_has_chocolate_factory remove_dynamic_modifier = { modifier = KAB_create_chocolate_factory_dm } remove_ideas = Key_of_the_Kings_Law }
+			slot_3_chocolate_factory_icon_click = { clr_country_flag = kab_slot_3_has_chocolate_factory clr_country_flag = kab_has_chocolate_factory remove_dynamic_modifier = { modifier = KAB_create_chocolate_factory_dm } remove_ideas = Key_of_the_Kings_Law }
+			slot_4_chocolate_factory_icon_click = { clr_country_flag = kab_slot_4_has_chocolate_factory clr_country_flag = kab_has_chocolate_factory remove_dynamic_modifier = { modifier = KAB_create_chocolate_factory_dm } remove_ideas = Key_of_the_Kings_Law }
+
+			# 鉄精製所
+			slot_1_iron_refinery_icon_click = { clr_country_flag = kab_slot_1_has_iron_refinery clr_country_flag = kab_has_iron_refinery }
+			slot_2_iron_refinery_icon_click = { clr_country_flag = kab_slot_2_has_iron_refinery clr_country_flag = kab_has_iron_refinery }
+			slot_3_iron_refinery_icon_click = { clr_country_flag = kab_slot_3_has_iron_refinery clr_country_flag = kab_has_iron_refinery }
+			slot_4_iron_refinery_icon_click = { clr_country_flag = kab_slot_4_has_iron_refinery clr_country_flag = kab_has_iron_refinery }
+
+			# 金精製所
+			slot_1_gold_refinery_icon_click = { clr_country_flag = kab_slot_1_has_gold_refinery clr_country_flag = kab_has_gold_refinery }
+			slot_2_gold_refinery_icon_click = { clr_country_flag = kab_slot_2_has_gold_refinery clr_country_flag = kab_has_gold_refinery }
+			slot_3_gold_refinery_icon_click = { clr_country_flag = kab_slot_3_has_gold_refinery clr_country_flag = kab_has_gold_refinery }
+			slot_4_gold_refinery_icon_click = { clr_country_flag = kab_slot_4_has_gold_refinery clr_country_flag = kab_has_gold_refinery }
+
+			# 植林場
+			slot_1_tree_farm_icon_click = { clr_country_flag = kab_slot_1_has_tree_farm clr_country_flag = kab_has_tree_farm }
+			slot_2_tree_farm_icon_click = { clr_country_flag = kab_slot_2_has_tree_farm clr_country_flag = kab_has_tree_farm }
+			slot_3_tree_farm_icon_click = { clr_country_flag = kab_slot_3_has_tree_farm clr_country_flag = kab_has_tree_farm }
+			slot_4_tree_farm_icon_click = { clr_country_flag = kab_slot_4_has_tree_farm clr_country_flag = kab_has_tree_farm }
+
+			# 天空トラップタワー
+			slot_1_trap_tower_icon_click = { clr_country_flag = kab_slot_1_has_trap_tower clr_country_flag = kab_has_trap_tower }
+			slot_2_trap_tower_icon_click = { clr_country_flag = kab_slot_2_has_trap_tower clr_country_flag = kab_has_trap_tower }
+			slot_3_trap_tower_icon_click = { clr_country_flag = kab_slot_3_has_trap_tower clr_country_flag = kab_has_trap_tower }
+			slot_4_trap_tower_icon_click = { clr_country_flag = kab_slot_4_has_trap_tower clr_country_flag = kab_has_trap_tower }
+
+			# ガーディアントラップタワー
+			slot_1_guardian_trap_icon_click = { clr_country_flag = kab_slot_1_has_guardian_trap clr_country_flag = kab_has_guardian_trap }
+			slot_2_guardian_trap_icon_click = { clr_country_flag = kab_slot_2_has_guardian_trap clr_country_flag = kab_has_guardian_trap }
+			slot_3_guardian_trap_icon_click = { clr_country_flag = kab_slot_3_has_guardian_trap clr_country_flag = kab_has_guardian_trap }
+			slot_4_guardian_trap_icon_click = { clr_country_flag = kab_slot_4_has_guardian_trap clr_country_flag = kab_has_guardian_trap }
+
+			# 自走式線路敷設・掘削装置　「そして殺す」
+			slot_1_track_layer_icon_click = { clr_country_flag = kab_slot_1_has_track_layer clr_country_flag = kab_has_track_layer }
+			slot_2_track_layer_icon_click = { clr_country_flag = kab_slot_2_has_track_layer clr_country_flag = kab_has_track_layer }
+			slot_3_track_layer_icon_click = { clr_country_flag = kab_slot_3_has_track_layer clr_country_flag = kab_has_track_layer }
+			slot_4_track_layer_icon_click = { clr_country_flag = kab_slot_4_has_track_layer clr_country_flag = kab_has_track_layer }
+
+			# クアーリー
+			slot_1_quarry_icon_click = { clr_country_flag = kab_slot_1_has_quarry clr_country_flag = kab_has_quarry }
+			slot_2_quarry_icon_click = { clr_country_flag = kab_slot_2_has_quarry clr_country_flag = kab_has_quarry }
+			slot_3_quarry_icon_click = { clr_country_flag = kab_slot_3_has_quarry clr_country_flag = kab_has_quarry }
+			slot_4_quarry_icon_click = { clr_country_flag = kab_slot_4_has_quarry clr_country_flag = kab_has_quarry }
+
+			# 精密加工場
+			slot_1_precision_mechanism_factory_icon_click = { clr_country_flag = kab_slot_1_has_precision_mechanism_factory clr_country_flag = kab_has_precision_mechanism_factory }
+			slot_2_precision_mechanism_factory_icon_click = { clr_country_flag = kab_slot_2_has_precision_mechanism_factory clr_country_flag = kab_has_precision_mechanism_factory }
+			slot_3_precision_mechanism_factory_icon_click = { clr_country_flag = kab_slot_3_has_precision_mechanism_factory clr_country_flag = kab_has_precision_mechanism_factory }
+			slot_4_precision_mechanism_factory_icon_click = { clr_country_flag = kab_slot_4_has_precision_mechanism_factory clr_country_flag = kab_has_precision_mechanism_factory }
+
+			# 溶岩製造所
+			slot_1_lava_generator_icon_click = { clr_country_flag = kab_slot_1_has_lava_generator clr_country_flag = kab_has_lava_generator }
+			slot_2_lava_generator_icon_click = { clr_country_flag = kab_slot_2_has_lava_generator clr_country_flag = kab_has_lava_generator }
+			slot_3_lava_generator_icon_click = { clr_country_flag = kab_slot_3_has_lava_generator clr_country_flag = kab_has_lava_generator }
+			slot_4_lava_generator_icon_click = { clr_country_flag = kab_slot_4_has_lava_generator clr_country_flag = kab_has_lava_generator }
+
+			# 雲トロッコ
+			slot_1_cloud_trolley_icon_click = { clr_country_flag = kab_slot_1_has_cloud_trolley clr_country_flag = kab_has_cloud_trolley }
+			slot_2_cloud_trolley_icon_click = { clr_country_flag = kab_slot_2_has_cloud_trolley clr_country_flag = kab_has_cloud_trolley }
+			slot_3_cloud_trolley_icon_click = { clr_country_flag = kab_slot_3_has_cloud_trolley clr_country_flag = kab_has_cloud_trolley }
+			slot_4_cloud_trolley_icon_click = { clr_country_flag = kab_slot_4_has_cloud_trolley clr_country_flag = kab_has_cloud_trolley }
+		}
+	}
+}

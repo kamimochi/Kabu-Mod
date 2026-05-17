@@ -1,0 +1,7 @@
+KAB_lobotomy_state_managing_abnormality = {
+	icon = GFX_idea_unknown
+	enable = { always = yes }
+
+	local_supplies_for_controller = 0.10
+	enemy_attrition = 0.05
+}

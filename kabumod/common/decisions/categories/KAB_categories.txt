@@ -1,12 +1,27 @@
 KAB_test_category = {
     icon = army_cooperation
-    priority = 1           # 優先度表示10>1
+    priority = 10           # 優先度表示10>1
 
     # このカテゴリーが表示される条件（例：自国タグがKABであること）
     allowed = {
         tag = KAB
     }
 }
+
+KAB_create_decision = {
+	icon = generic_prepare_civil_war
+	visible_when_empty = yes
+	allowed = {
+		original_tag = KAB
+	}
+	visible = {
+		original_tag = KAB
+	}
+
+	scripted_gui = kab_create_contraption_ui
+}
+
+
 
 # マナカテゴリ(仮置き)
 KAB_mana_decision = {
@@ -52,15 +67,8 @@ KAB_asshuku = {
 		has_completed_focus = KAB_furushichochohuka # 旧MODではKAB_manaという未完のNFが条件。ひとまずここに
 	}
 }
-
-
-KAB_kabusChallenge_category = {
-    icon = generic_war
-	visible_when_empty = yes
-	allowed = {
-		original_tag = KAB
-	}
-	visible = {
-		has_completed_focus = KAB_focus_kc_2 
-	}
+KAB_lobotomy_test_decision = {
+    icon = GFX_decision_category_generic_political_reform
+    allowed = { always = yes }
+    visible = { has_country_flag = KAB_Lobotomy_system_unlocked }
 }

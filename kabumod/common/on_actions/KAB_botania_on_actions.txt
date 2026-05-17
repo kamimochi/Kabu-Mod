@@ -1,0 +1,32 @@
+on_actions = {
+    on_war_end = {
+        effect = {
+            if = {
+                limit = {
+                    ROOT = {
+                        tag = KAB
+                        has_country_flag = KAB_gaia_guardian_ongoing
+                        NOT = { has_war_with = KGA }
+                    }
+                }
+                ROOT = {
+                    add_to_variable = { KAB_dof_var = 1 }
+                    clr_country_flag = KAB_gaia_guardian_ongoing
+                }
+            }
+        }
+    }
+    on_peaceconference_ended = {
+        effect = {
+            every_country = {
+                limit = {
+                    tag = KAB
+                    has_country_flag = KAB_gaia_guardian_ongoing
+                    NOT = { has_war_with = KGA }
+                }
+                add_to_variable = { KAB_dof_var = 1 }
+                clr_country_flag = KAB_gaia_guardian_ongoing
+            }
+        }
+    }
+}

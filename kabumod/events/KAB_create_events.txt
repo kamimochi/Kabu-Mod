@@ -1,0 +1,71 @@
+add_namespace = create
+#country_event = {
+#	id = nf.
+#	title =
+#	picture =
+#	is_triggered_only =
+#	option = {
+#		name =
+#	}
+#}
+country_event = { # 降格
+	id = create.000
+	title = create.000.t
+	picture = GFX_event_botania_1
+	desc = create.000.d
+	is_triggered_only = yes
+	option = {
+		name = create.000.a
+	}
+}
+
+country_event = { # 昇格
+	id = create.001
+	title = create.001.t
+	picture = GFX_event_botania_1
+	desc = create.001.d
+	is_triggered_only = yes
+	option = {
+		name = create.001.a
+	}
+}
+country_event = { # 降格
+	id = create.002
+	title = create.002.t
+	picture = GFX_event_botania_2
+	desc = create.002.d
+	is_triggered_only = yes
+	option = {
+		name = create.002.a
+	}
+}
+country_event = { # 昇格
+	id = create.003
+	title = create.003.t
+	picture = GFX_event_botania_3
+	desc = create.003.d
+	is_triggered_only = yes
+	option = {
+		name = create.003.a
+	}
+}
+country_event = { # 降格
+	id = create.004
+	title = create.004.t
+	picture = GFX_event_asshuku_1
+	desc = create.004.d
+	is_triggered_only = yes
+	option = {
+		name = create.004.a
+	}
+}
+country_event = { # 昇格
+	id = create.005
+	title = create.005.t
+	picture = GFX_event_asshuku_1
+	desc = create.005.d
+	is_triggered_only = yes
+	option = {
+		name = create.005.a
+	}
+}

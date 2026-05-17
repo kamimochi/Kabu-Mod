@@ -1,0 +1,11 @@
+scripted_gui = {
+	KAB_rotation_topbar = {
+		context_type = player_context
+		window_name = "kab_topbar_rotation_container"
+
+		visible = {
+			always = yes
+			has_completed_focus = KAB_create_1
+		}
+	}
+}

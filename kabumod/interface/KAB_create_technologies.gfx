@@ -1,0 +1,52 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_KAB_blaze_cake"
+		textureFile = "gfx/interface/technologies/KAB_blaze_cake.dds"
+	}
+	spriteType = {
+		name = "GFX_KAB_blaze_cake_medium"
+		textureFile = "gfx/interface/technologies/KAB_blaze_cake.dds"
+	}
+	spriteType = {
+		name = "GFX_KAB_blaze_cake_small"
+		textureFile = "gfx/interface/technologies/KAB_blaze_cake.dds"
+	}
+
+	spriteType = {
+		name = "GFX_KAB_blaze_cake_research"
+		textureFile = "gfx/interface/technologies/KAB_blaze_cake.dds"
+	}
+	spriteType = {
+		name = "GFX_KAB_blaze_cake_research_medium"
+		textureFile = "gfx/interface/technologies/KAB_blaze_cake.dds"
+	}
+	spriteType = {
+		name = "GFX_KAB_blaze_cake_research_small"
+		textureFile = "gfx/interface/technologies/KAB_blaze_cake.dds"
+	}
+	spriteType = {
+		name = "GFX_KAB_rotation"
+		textureFile = "gfx/interface/technologies/KAB_rotation.dds"
+	}
+	spriteType = {
+		name = "GFX_KAB_rotation_medium"
+		textureFile = "gfx/interface/technologies/KAB_rotation.dds"
+	}
+	spriteType = {
+		name = "GFX_KAB_rotation_small"
+		textureFile = "gfx/interface/technologies/KAB_rotation.dds"
+	}
+
+	spriteType = {
+		name = "GFX_KAB_rotation_research"
+		textureFile = "gfx/interface/technologies/KAB_rotation.dds"
+	}
+	spriteType = {
+		name = "GFX_KAB_rotation_research_medium"
+		textureFile = "gfx/interface/technologies/KAB_rotation.dds"
+	}
+	spriteType = {
+		name = "GFX_KAB_rotation_research_small"
+		textureFile = "gfx/interface/technologies/KAB_rotation.dds"
+	}
+}

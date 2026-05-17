@@ -1,0 +1,210 @@
+# 抽選1回目
+Lobotomy_roll_pick_1 = {
+    random_list = {
+        1 = {
+            modifier = { factor = 0 has_country_flag = Lobotomy_abnormality_in_use_1 }
+            set_variable = { Lobotomy_roll_1 = 1 }
+        }
+        1 = {
+            modifier = { factor = 0 has_country_flag = Lobotomy_abnormality_in_use_2 }
+            set_variable = { Lobotomy_roll_1 = 2 }
+        }
+        1 = {
+            modifier = { factor = 0 has_country_flag = Lobotomy_abnormality_in_use_3 }
+            set_variable = { Lobotomy_roll_1 = 3 }
+        }
+        1 = {
+            modifier = { factor = 0 has_country_flag = Lobotomy_abnormality_in_use_4 }
+            set_variable = { Lobotomy_roll_1 = 4 }
+        }
+        1 = {
+            modifier = { factor = 0 has_country_flag = Lobotomy_abnormality_in_use_5 }
+            set_variable = { Lobotomy_roll_1 = 5 }
+        }
+        ## 以下同様に
+    }
+}
+
+# 抽選2回目
+Lobotomy_roll_pick_2 = {
+    random_list = {
+        1 = {
+            modifier = { factor = 0 has_country_flag = Lobotomy_abnormality_in_use_1 }
+            modifier = { factor = 0 check_variable = { Lobotomy_roll_1 = 1 } }
+            set_variable = { Lobotomy_roll_2 = 1 }
+        }
+        1 = {
+            modifier = { factor = 0 has_country_flag = Lobotomy_abnormality_in_use_2 }
+            modifier = { factor = 0 check_variable = { Lobotomy_roll_1 = 2 } }
+            set_variable = { Lobotomy_roll_2 = 2 }
+        }
+        1 = {
+            modifier = { factor = 0 has_country_flag = Lobotomy_abnormality_in_use_3 }
+            modifier = { factor = 0 check_variable = { Lobotomy_roll_1 = 3 } }
+            set_variable = { Lobotomy_roll_2 = 3 }
+        }
+        1 = {
+            modifier = { factor = 0 has_country_flag = Lobotomy_abnormality_in_use_4 }
+            modifier = { factor = 0 check_variable = { Lobotomy_roll_1 = 4 } }
+            set_variable = { Lobotomy_roll_2 = 4 }
+        }
+        1 = {
+            modifier = { factor = 0 has_country_flag = Lobotomy_abnormality_in_use_5 }
+            modifier = { factor = 0 check_variable = { Lobotomy_roll_1 = 5 } }
+            set_variable = { Lobotomy_roll_2 = 5 }
+        }
+        ## 以下同様に
+    }
+}
+
+# 抽選3回目
+Lobotomy_roll_pick_3 = {
+    random_list = {
+        1 = {
+            modifier = { factor = 0 has_country_flag = Lobotomy_abnormality_in_use_1 }
+            modifier = { factor = 0 check_variable = { Lobotomy_roll_1 = 1 } }
+            modifier = { factor = 0 check_variable = { Lobotomy_roll_2 = 1 } }
+            set_variable = { Lobotomy_roll_3 = 1 }
+        }
+        1 = {
+            modifier = { factor = 0 has_country_flag = Lobotomy_abnormality_in_use_2 }
+            modifier = { factor = 0 check_variable = { Lobotomy_roll_1 = 2 } }
+            modifier = { factor = 0 check_variable = { Lobotomy_roll_2 = 2 } }
+            set_variable = { Lobotomy_roll_3 = 2 }
+        }
+        1 = {
+            modifier = { factor = 0 has_country_flag = Lobotomy_abnormality_in_use_3 }
+            modifier = { factor = 0 check_variable = { Lobotomy_roll_1 = 3 } }
+            modifier = { factor = 0 check_variable = { Lobotomy_roll_2 = 3 } }
+            set_variable = { Lobotomy_roll_3 = 3 }
+        }
+        1 = {
+            modifier = { factor = 0 has_country_flag = Lobotomy_abnormality_in_use_4 }
+            modifier = { factor = 0 check_variable = { Lobotomy_roll_1 = 4 } }
+            modifier = { factor = 0 check_variable = { Lobotomy_roll_2 = 4 } }
+            set_variable = { Lobotomy_roll_3 = 4 }
+        }
+        1 = {
+            modifier = { factor = 0 has_country_flag = Lobotomy_abnormality_in_use_5 }
+            modifier = { factor = 0 check_variable = { Lobotomy_roll_1 = 5 } }
+            modifier = { factor = 0 check_variable = { Lobotomy_roll_2 = 5 } }
+            set_variable = { Lobotomy_roll_3 = 5 }
+        }
+        ## 以下同様に
+    }
+}
+
+# 選択処理
+Lobotomy_select_abnormality_1 = {
+    event_target:KAB_Lobotomy_selected_state = {
+        Lobotomy_clear_in_use_flag_from_current_state = yes
+        ROOT = { set_country_flag = Lobotomy_abnormality_in_use_1 }
+        set_variable = { Lobotomy_state_abnormality_id = 1 }
+        set_state_flag = KAB_Lobotomy_state_contained
+        clr_state_flag = KAB_Lobotomy_state_breaching
+    }
+}
+Lobotomy_select_abnormality_2 = {
+    event_target:KAB_Lobotomy_selected_state = {
+        Lobotomy_clear_in_use_flag_from_current_state = yes
+        ROOT = { set_country_flag = Lobotomy_abnormality_in_use_2 }
+        set_variable = { Lobotomy_state_abnormality_id = 2 }
+        set_state_flag = KAB_Lobotomy_state_contained
+        clr_state_flag = KAB_Lobotomy_state_breaching
+    }
+}
+Lobotomy_select_abnormality_3 = {
+    event_target:KAB_Lobotomy_selected_state = {
+        Lobotomy_clear_in_use_flag_from_current_state = yes
+        ROOT = { set_country_flag = Lobotomy_abnormality_in_use_3 }
+        set_variable = { Lobotomy_state_abnormality_id = 3 }
+        set_state_flag = KAB_Lobotomy_state_contained
+        clr_state_flag = KAB_Lobotomy_state_breaching
+    }
+}
+Lobotomy_select_abnormality_4 = {
+    event_target:KAB_Lobotomy_selected_state = {
+        Lobotomy_clear_in_use_flag_from_current_state = yes
+        ROOT = { set_country_flag = Lobotomy_abnormality_in_use_4 }
+        set_variable = { Lobotomy_state_abnormality_id = 4 }
+        set_state_flag = KAB_Lobotomy_state_contained
+        clr_state_flag = KAB_Lobotomy_state_breaching
+    }
+}
+Lobotomy_select_abnormality_5 = {
+    event_target:KAB_Lobotomy_selected_state = {
+        Lobotomy_clear_in_use_flag_from_current_state = yes
+        ROOT = { set_country_flag = Lobotomy_abnormality_in_use_5 }
+        set_variable = { Lobotomy_state_abnormality_id = 5 }
+        set_state_flag = KAB_Lobotomy_state_contained
+        clr_state_flag = KAB_Lobotomy_state_breaching
+    }
+}
+## 以下同様に
+
+Lobotomy_clear_in_use_flag_from_current_state = {
+    if = {
+        limit = { has_variable = Lobotomy_state_abnormality_id }
+
+        if = {
+            limit = { check_variable = { Lobotomy_state_abnormality_id = 1 } }
+            ROOT = { clr_country_flag = Lobotomy_abnormality_in_use_1}
+        }
+        if = {
+            limit = { check_variable = { Lobotomy_state_abnormality_id = 2 } }
+            ROOT = { clr_country_flag = Lobotomy_abnormality_in_use_2 }
+        }
+        if = {
+            limit = { check_variable = { Lobotomy_state_abnormality_id = 3 } }
+            ROOT = { clr_country_flag = Lobotomy_abnormality_in_use_3 }
+        }
+        if = {
+            limit = { check_variable = { Lobotomy_state_abnormality_id = 4 } }
+            ROOT = { clr_country_flag = Lobotomy_abnormality_in_use_4 }
+        }
+        if = {
+            limit = { check_variable = { Lobotomy_state_abnormality_id = 5 } }
+            ROOT = { clr_country_flag = Lobotomy_abnormality_in_use_5 }
+        }
+        ## 以下同様に
+    }
+}
+
+# 管理ディシジョンのID分岐
+Lobotomy_dispatch_manage_effect = {
+    FROM = {
+        if = {
+            limit = {
+                has_dynamic_modifier = KAB_lobotomy_state_managing_abnormality
+            }
+            remove_dynamic_modifier = {
+                modifier = KAB_lobotomy_state_managing_abnormality
+            }
+        }
+        add_dynamic_modifier = {
+            modifier = KAB_lobotomy_state_managing_abnormality
+            days = 30
+        }
+    }
+    if = {
+        limit = { FROM = { check_variable = { Lobotomy_state_abnormality_id = 1 } } }
+        add_stability = -0.05
+    }
+    else_if = {
+        limit = { FROM = { check_variable = { Lobotomy_state_abnormality_id = 2 } } }
+        add_war_support = -0.05
+    }
+    else_if = {
+        limit = { FROM = { check_variable = { Lobotomy_state_abnormality_id = 3 } } }
+        add_command_power = -50
+    }
+    else_if = {
+        limit = { FROM = { check_variable = { Lobotomy_state_abnormality_id = 4 } } }
+        add_political_power = -50
+    }
+    else_if = {
+        limit = { FROM = { check_variable = { Lobotomy_state_abnormality_id = 5 } } }
+        add_manpower = -1000
+    }
+    ## 以下同様に
+}

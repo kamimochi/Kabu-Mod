@@ -8,6 +8,18 @@
  botania.3.t:0 "マナスチール(仮)"
  botania.3.d:0 "(仮)"
  botania.3.a:0 "(仮)"
+
+ botania.201.t:0 "(仮)"
+ botania.201.d:0 "(仮)"
+ botania.201.a:0 "(仮)"
  asshuku.1.t:0 "(仮)"
  asshuku.1.d:0 "(仮)"
  asshuku.1.a:0 "(仮)"
+
+ lobotomy.1.t:0 "またこれか"
+ lobotomy.1.d:0 "ロボトミーコーポレーションのイベントです。"
+ lobotomy_pick_1:0 "O-03-03"
+ lobotomy_pick_2:0 "O-01-12"
+ lobotomy_pick_3:0 "O-02-40"
+ lobotomy_pick_4:0 "T-02-43"
+ lobotomy_pick_5:0 "O-01-45"

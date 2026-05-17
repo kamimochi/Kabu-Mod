@@ -1,0 +1,61 @@
+equipments = {
+    # 装備として定義
+    # Create
+
+    ## Blaze Cake
+    KAB_blaze_cake = {
+        year = 1936
+
+        is_archetype = yes
+
+        picture = KAB_blaze_cake
+        is_buildable = no
+
+        type = infantry
+
+        group_by = archetype
+
+        interface_category = interface_category_land
+
+        active = yes
+
+        lend_lease_cost = 2
+
+
+        build_cost_ic = 0.1
+        resources = {}
+    }
+
+    KAB_blaze_cake_product = {
+        year = 1936
+        archetype = KAB_blaze_cake
+        picture = KAB_blaze_cake
+        priority = 1
+    }
+
+    KAB_rotation = {
+        year = 1936
+
+        is_archetype = yes
+
+        picture = KAB_rotation
+        is_buildable = no
+
+        type = infantry
+
+        group_by = archetype
+
+        interface_category = interface_category_land
+
+        active = yes
+
+        lend_lease_cost = 2
+    }
+
+    KAB_rotation_product = {
+        year = 1936
+        archetype = KAB_rotation
+        picture = KAB_rotation
+        priority = 1
+    }
+}

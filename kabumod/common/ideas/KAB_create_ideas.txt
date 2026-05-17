@@ -1,0 +1,34 @@
+ideas = {
+	country = {
+		KAB_create_production_level_0 = {
+			picture = GFX_idea_create_production_level_0
+			allowed = {
+				tag = KAB
+			}
+			removal_cost = -1
+			modifier = {
+
+			}
+		}
+		KAB_create_production_level_1 = {
+			picture = GFX_idea_create_production_level_1
+			allowed = {
+				tag = KAB
+			}
+			removal_cost = -1
+			modifier = {
+
+			}
+		}
+		KAB_create_production_level_2 = {
+			picture = GFX_idea_create_production_level_2
+			allowed = {
+				tag = KAB
+			}
+			removal_cost = -1
+			modifier = {
+
+			}
+		}
+	}
+}

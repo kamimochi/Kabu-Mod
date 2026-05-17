@@ -1,0 +1,74 @@
+add_namespace = lobotomy
+#country_event = {
+#	id = nf.
+#	title =
+#	picture =
+#	is_triggered_only =
+#	option = {
+#		name =
+#	}
+#}
+
+country_event = {
+    id = lobotomy.1
+    title = lobotomy.1.t
+    desc = lobotomy.1.d
+    is_triggered_only = yes
+
+    option = {
+        name = lobotomy_pick_1
+        trigger = {
+            OR = {
+                check_variable = { Lobotomy_roll_1 = 1 }
+                check_variable = { Lobotomy_roll_2 = 1 }
+                check_variable = { Lobotomy_roll_3 = 1 }
+            }
+        }
+        Lobotomy_select_abnormality_1 = yes
+    }
+    option = {
+        name = lobotomy_pick_2
+        trigger = {
+            OR = {
+                check_variable = { Lobotomy_roll_1 = 2 }
+                check_variable = { Lobotomy_roll_2 = 2 }
+                check_variable = { Lobotomy_roll_3 = 2 }
+            }
+        }
+        Lobotomy_select_abnormality_2 = yes
+    }
+    option = {
+        name = lobotomy_pick_3
+        trigger = {
+            OR = {
+                check_variable = { Lobotomy_roll_1 = 3 }
+                check_variable = { Lobotomy_roll_2 = 3 }
+                check_variable = { Lobotomy_roll_3 = 3 }
+            }
+        }
+        Lobotomy_select_abnormality_3 = yes
+    }
+    option = {
+        name = lobotomy_pick_4
+        trigger = {
+            OR = {
+                check_variable = { Lobotomy_roll_1 = 4 }
+                check_variable = { Lobotomy_roll_2 = 4 }
+                check_variable = { Lobotomy_roll_3 = 4 }
+            }
+        }
+        Lobotomy_select_abnormality_4 = yes
+    }
+    option = {
+        name = lobotomy_pick_5
+        trigger = {
+            OR = {
+                check_variable = { Lobotomy_roll_1 = 5 }
+                check_variable = { Lobotomy_roll_2 = 5 }
+                check_variable = { Lobotomy_roll_3 = 5 }
+            }
+        }
+        Lobotomy_select_abnormality_5 = yes
+    }
+    ## 以下同様に
+}

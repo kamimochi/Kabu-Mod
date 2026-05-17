@@ -1,0 +1,229 @@
+# プロパガンダシステムではなぜか.gui側が小文字だったので踏襲
+
+guiTypes = {
+	containerWindowType = {
+		name = "kab_create_contraption_window"
+		position = { x = 0 y = 0}
+		size = { width = 100% height = 600 }
+
+		# 割り当てられる枠
+
+		# 空の枠
+		buttonType = { name = "slot_1_button" position = { x = 50 y = 100 } spriteType = "GFX_create_missing_texture_80x80" }
+		buttonType = { name = "slot_1_button_selected" position = { x = 50 y = 100 } spriteType = "GFX_create_missing_texture_brighter_80x80" }
+		# 埋めるアイコン（ボタン化して外せるようにする）
+		buttonType = { name = "slot_1_vertical_farm_icon" position = { x = 50 y = 100 } spriteType = "GFX_create_vertical_farm_80x80" }
+		buttonType = { name = "slot_1_chocolate_factory_icon" position = { x = 50 y = 100 } spriteType = "GFX_create_chocolate_factory_80x80" }
+		buttonType = { name = "slot_1_iron_refinery_icon" position = { x = 50 y = 100 } spriteType = "GFX_create_iron_refinery_80x80" }
+		buttonType = { name = "slot_1_gold_refinery_icon" position = { x = 50 y = 100 } spriteType = "GFX_create_gold_refinery_80x80" }
+		buttonType = { name = "slot_1_tree_farm_icon" position = { x = 50 y = 100 } spriteType = "GFX_create_tree_farm_80x80" }
+		buttonType = { name = "slot_1_trap_tower_icon" position = { x = 50 y = 100 } spriteType = "GFX_create_trap_tower_80x80" }
+		buttonType = { name = "slot_1_guardian_trap_icon" position = { x = 50 y = 100 } spriteType = "GFX_create_guardian_trap_80x80" }
+		buttonType = { name = "slot_1_track_layer_icon" position = { x = 50 y = 100 } spriteType = "GFX_create_track_layer_80x80" }
+		buttonType = { name = "slot_1_quarry_icon" position = { x = 50 y = 100 } spriteType = "GFX_create_quarry_80x80" }
+		buttonType = { name = "slot_1_precision_mechanism_factory_icon" position = { x = 50 y = 100 } spriteType = "GFX_create_precision_mechanism_factory_80x80" }
+		buttonType = { name = "slot_1_lava_generator_icon" position = { x = 50 y = 100 } spriteType = "GFX_create_lava_generator_80x80" }
+		buttonType = { name = "slot_1_cloud_trolley_icon" position = { x = 50 y = 100 } spriteType = "GFX_create_cloud_trolley_80x80" }
+
+		buttonType = { name = "slot_2_button" position = { x = 160 y = 100 } spriteType = "GFX_create_missing_texture_80x80" }
+		buttonType = { name = "slot_2_button_selected" position = { x = 160 y = 100 } spriteType = "GFX_create_missing_texture_brighter_80x80" }
+		buttonType = { name = "slot_2_vertical_farm_icon" position = { x = 160 y = 100 } spriteType = "GFX_create_vertical_farm_80x80" }
+		buttonType = { name = "slot_2_chocolate_factory_icon" position = { x = 160 y = 100 } spriteType = "GFX_create_chocolate_factory_80x80" }
+		buttonType = { name = "slot_2_iron_refinery_icon" position = { x = 160 y = 100 } spriteType = "GFX_create_iron_refinery_80x80" }
+		buttonType = { name = "slot_2_gold_refinery_icon" position = { x = 160 y = 100 } spriteType = "GFX_create_gold_refinery_80x80" }
+		buttonType = { name = "slot_2_tree_farm_icon" position = { x = 160 y = 100 } spriteType = "GFX_create_tree_farm_80x80" }
+		buttonType = { name = "slot_2_trap_tower_icon" position = { x = 160 y = 100 } spriteType = "GFX_create_trap_tower_80x80" }
+		buttonType = { name = "slot_2_guardian_trap_icon" position = { x = 160 y = 100 } spriteType = "GFX_create_guardian_trap_80x80" }
+		buttonType = { name = "slot_2_track_layer_icon" position = { x = 160 y = 100 } spriteType = "GFX_create_track_layer_80x80" }
+		buttonType = { name = "slot_2_quarry_icon" position = { x = 160 y = 100 } spriteType = "GFX_create_quarry_80x80" }
+		buttonType = { name = "slot_2_precision_mechanism_factory_icon" position = { x = 160 y = 100 } spriteType = "GFX_create_precision_mechanism_factory_80x80" }
+		buttonType = { name = "slot_2_lava_generator_icon" position = { x = 160 y = 100 } spriteType = "GFX_create_lava_generator_80x80" }
+		buttonType = { name = "slot_2_cloud_trolley_icon" position = { x = 160 y = 100 } spriteType = "GFX_create_cloud_trolley_80x80" }
+
+		buttonType = { name = "slot_3_button" position = { x = 270 y = 100 } spriteType = "GFX_create_missing_texture_80x80" }
+		buttonType = { name = "slot_3_button_selected" position = { x = 270 y = 100 } spriteType = "GFX_create_missing_texture_brighter_80x80" }
+		buttonType = { name = "slot_3_vertical_farm_icon" position = { x = 270 y = 100 } spriteType = "GFX_create_vertical_farm_80x80" }
+		buttonType = { name = "slot_3_chocolate_factory_icon" position = { x = 270 y = 100 } spriteType = "GFX_create_chocolate_factory_80x80" }
+		buttonType = { name = "slot_3_iron_refinery_icon" position = { x = 270 y = 100 } spriteType = "GFX_create_iron_refinery_80x80" }
+		buttonType = { name = "slot_3_gold_refinery_icon" position = { x = 270 y = 100 } spriteType = "GFX_create_gold_refinery_80x80" }
+		buttonType = { name = "slot_3_tree_farm_icon" position = { x = 270 y = 100 } spriteType = "GFX_create_tree_farm_80x80" }
+		buttonType = { name = "slot_3_trap_tower_icon" position = { x = 270 y = 100 } spriteType = "GFX_create_trap_tower_80x80" }
+		buttonType = { name = "slot_3_guardian_trap_icon" position = { x = 270 y = 100 } spriteType = "GFX_create_guardian_trap_80x80" }
+		buttonType = { name = "slot_3_track_layer_icon" position = { x = 270 y = 100 } spriteType = "GFX_create_track_layer_80x80" }
+		buttonType = { name = "slot_3_quarry_icon" position = { x = 270 y = 100 } spriteType = "GFX_create_quarry_80x80" }
+		buttonType = { name = "slot_3_precision_mechanism_factory_icon" position = { x = 270 y = 100 } spriteType = "GFX_create_precision_mechanism_factory_80x80" }
+		buttonType = { name = "slot_3_lava_generator_icon" position = { x = 270 y = 100 } spriteType = "GFX_create_lava_generator_80x80" }
+		buttonType = { name = "slot_3_cloud_trolley_icon" position = { x = 270 y = 100 } spriteType = "GFX_create_cloud_trolley_80x80" }
+
+		buttonType = { name = "slot_4_button" position = { x = 380 y = 100 } spriteType = "GFX_create_missing_texture_80x80" }
+		buttonType = { name = "slot_4_button_selected" position = { x = 380 y = 100 } spriteType = "GFX_create_missing_texture_brighter_80x80" }
+		buttonType = { name = "slot_4_vertical_farm_icon" position = { x = 380 y = 100 } spriteType = "GFX_create_vertical_farm_80x80" }
+		buttonType = { name = "slot_4_chocolate_factory_icon" position = { x = 380 y = 100 } spriteType = "GFX_create_chocolate_factory_80x80" }
+		buttonType = { name = "slot_4_iron_refinery_icon" position = { x = 380 y = 100 } spriteType = "GFX_create_iron_refinery_80x80" }
+		buttonType = { name = "slot_4_gold_refinery_icon" position = { x = 380 y = 100 } spriteType = "GFX_create_gold_refinery_80x80" }
+		buttonType = { name = "slot_4_tree_farm_icon" position = { x = 380 y = 100 } spriteType = "GFX_create_tree_farm_80x80" }
+		buttonType = { name = "slot_4_trap_tower_icon" position = { x = 380 y = 100 } spriteType = "GFX_create_trap_tower_80x80" }
+		buttonType = { name = "slot_4_guardian_trap_icon" position = { x = 380 y = 100 } spriteType = "GFX_create_guardian_trap_80x80" }
+		buttonType = { name = "slot_4_track_layer_icon" position = { x = 380 y = 100 } spriteType = "GFX_create_track_layer_80x80" }
+		buttonType = { name = "slot_4_quarry_icon" position = { x = 380 y = 100 } spriteType = "GFX_create_quarry_80x80" }
+		buttonType = { name = "slot_4_precision_mechanism_factory_icon" position = { x = 380 y = 100 } spriteType = "GFX_create_precision_mechanism_factory_80x80" }
+		buttonType = { name = "slot_4_lava_generator_icon" position = { x = 380 y = 100 } spriteType = "GFX_create_lava_generator_80x80" }
+		buttonType = { name = "slot_4_cloud_trolley_icon" position = { x = 380 y = 100 } spriteType = "GFX_create_cloud_trolley_80x80" }
+
+		# 選択肢リスト
+		containerWindowType = {
+			name = "selection_list_bg"
+			position = { x = 10 y = 190 }
+			size = { width = 480 height = 400 }
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window_thin_border2"
+			}
+		}
+		iconType = {
+			name = "select_contraption_icon_1_unavailable"
+			position = { x = 40 y = 240 }
+			spriteType = "GFX_create_vertical_farm_unavailable_80x80"
+		}
+		buttonType = {
+			name = "select_contraption_button_1"
+			position = { x = 40 y = 240 }
+			spriteType = "GFX_create_vertical_farm_80x80"
+			tooltip = "KAB_create_vertical_farm_dm"
+		}
+
+		iconType = {
+			name = "select_contraption_icon_2_unavailable"
+			position = { x = 155 y = 240 }
+			spriteType = "GFX_create_chocolate_factory_unavailable_80x80"
+		}
+		buttonType = {
+			name = "select_contraption_button_2"
+			position = { x = 155 y = 240 }
+			spriteType = "GFX_create_chocolate_factory_80x80"
+			tooltip = "KAB_create_chocolate_factory_dm"
+		}
+
+		iconType = {
+			name = "select_contraption_icon_3_unavailable"
+			position = { x = 270 y = 240 }
+			spriteType = "GFX_create_iron_refinery_unavailable_80x80"
+		}
+		buttonType = {
+			name = "select_contraption_button_3"
+			position = { x = 270 y = 240 }
+			spriteType = "GFX_create_iron_refinery_80x80"
+			tooltip = "KAB_create_iron_refinery_dm"
+		}
+
+		iconType = {
+			name = "select_contraption_icon_4_unavailable"
+			position = { x = 385 y = 240 }
+			spriteType = "GFX_create_gold_refinery_unavailable_80x80"
+		}
+		buttonType = {
+			name = "select_contraption_button_4"
+			position = { x = 385 y = 240 }
+			spriteType = "GFX_create_gold_refinery_80x80"
+			tooltip = "KAB_create_gold_refinery_dm"
+		}
+
+		iconType = {
+			name = "select_contraption_icon_5_unavailable"
+			position = { x = 40 y = 355 }
+			spriteType = "GFX_create_quarry_unavailable_80x80"
+		}
+		buttonType = {
+			name = "select_contraption_button_5"
+			position = { x = 40 y = 355 }
+			spriteType = "GFX_create_quarry_80x80"
+			tooltip = "KAB_create_quarry_name"
+		}
+
+		iconType = {
+			name = "select_contraption_icon_6_unavailable"
+			position = { x = 155 y = 355 }
+			spriteType = "GFX_create_tree_farm_unavailable_80x80"
+		}
+		buttonType = {
+			name = "select_contraption_button_6"
+			position = { x = 155 y = 355 }
+			spriteType = "GFX_create_tree_farm_80x80"
+			tooltip = "KAB_create_tree_farm_name"
+		}
+
+		iconType = {
+			name = "select_contraption_icon_7_unavailable"
+			position = { x = 270 y = 355 }
+			spriteType = "GFX_create_trap_tower_unavailable_80x80"
+		}
+		buttonType = {
+			name = "select_contraption_button_7"
+			position = { x = 270 y = 355 }
+			spriteType = "GFX_create_trap_tower_80x80"
+			tooltip = "KAB_create_trap_tower_name"
+		}
+
+		iconType = {
+			name = "select_contraption_icon_8_unavailable"
+			position = { x = 385 y = 355 }
+			spriteType = "GFX_create_track_layer_unavailable_80x80"
+		}
+		buttonType = {
+			name = "select_contraption_button_8"
+			position = { x = 385 y = 355 }
+			spriteType = "GFX_create_track_layer_80x80"
+			tooltip = "KAB_create_track_layer_name"
+		}
+
+		iconType = {
+			name = "select_contraption_icon_9_unavailable"
+			position = { x = 40 y = 470 }
+			spriteType = "GFX_create_guardian_trap_unavailable_80x80"
+		}
+		buttonType = {
+			name = "select_contraption_button_9"
+			position = { x = 40 y = 470 }
+			spriteType = "GFX_create_guardian_trap_80x80"
+			tooltip = "KAB_create_guardian_trap_name"
+		}
+
+		iconType = {
+			name = "select_contraption_icon_10_unavailable"
+			position = { x = 155 y = 470 }
+			spriteType = "GFX_create_lava_generator_unavailable_80x80"
+		}
+		buttonType = {
+			name = "select_contraption_button_10"
+			position = { x = 155 y = 470 }
+			spriteType = "GFX_create_lava_generator_80x80"
+			tooltip = "KAB_create_lava_generator_name"
+		}
+
+		iconType = {
+			name = "select_contraption_icon_11_unavailable"
+			position = { x = 270 y = 470 }
+			spriteType = "GFX_create_precision_mechanism_factory_unavailable_80x80"
+		}
+		buttonType = {
+			name = "select_contraption_button_11"
+			position = { x = 270 y = 470 }
+			spriteType = "GFX_create_precision_mechanism_factory_80x80"
+			tooltip = "KAB_create_precision_mechanism_factory_name"
+		}
+
+		iconType = {
+			name = "select_contraption_icon_12_unavailable"
+			position = { x = 385 y = 470 }
+			spriteType = "GFX_create_cloud_trolley_unavailable_80x80"
+		}
+		buttonType = {
+			name = "select_contraption_button_12"
+			position = { x = 385 y = 470 }
+			spriteType = "GFX_create_cloud_trolley_80x80"
+			tooltip = "KAB_create_cloud_trolley_name"
+		}
+	}
+
+}

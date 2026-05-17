@@ -1,0 +1,147 @@
+KAB_lobotomy_test_decision = {
+    KAB_lobotomy_build_containment_room = {
+        icon = generic_construct_civilian
+        state_target = yes
+
+        visible = { has_country_flag = KAB_Lobotomy_system_unlocked }
+
+        target_trigger = {
+            FROM = {
+                is_controlled_by = ROOT
+                NOT = { state = 571 }
+                NOT = {
+                    OR = {
+                        has_state_flag = KAB_Lobotomy_state_can_contain
+                        has_state_flag = KAB_Lobotomy_state_contained
+                        has_state_flag = KAB_Lobotomy_state_breaching
+                    }
+                }
+                OR = {
+                    any_neighbor_state = { state = 571 }
+                    any_neighbor_state = { OR = {
+                        has_state_flag = KAB_Lobotomy_state_can_contain
+                        has_state_flag = KAB_Lobotomy_state_contained
+                    } }
+            }
+            }
+
+        }
+
+        available = { always = yes }
+        cost = 25
+        days_remove = 7
+
+        remove_effect = {
+            FROM = {
+                set_state_flag = KAB_Lobotomy_state_can_contain
+                clr_state_flag = KAB_Lobotomy_state_contained
+                clr_state_flag = KAB_Lobotomy_state_breaching
+                set_variable = { Lobotomy_state_abnormality_id = 0 }
+            }
+        }
+    }
+    KAB_lobotomy_draw_abnormality = {
+        icon = generic_decision
+        state_target = yes
+
+        visible = {
+            FROM = { has_state_flag = KAB_Lobotomy_state_can_contain }
+        }
+
+        target_trigger = {
+            FROM = {
+                is_controlled_by = ROOT
+                has_state_flag = KAB_Lobotomy_state_can_contain
+            }
+        }
+
+        available = {
+            FROM = {
+                OR = {
+                    NOT = { has_variable = Lobotomy_state_abnormality_id }
+                    check_variable = { Lobotomy_state_abnormality_id = 0 }
+                }
+            }
+        }
+
+        cost = 30
+        days_remove = 3
+
+        remove_effect = {
+            FROM = {
+                save_event_target_as = KAB_Lobotomy_selected_state
+                clr_state_flag = KAB_Lobotomy_state_can_contain
+            }
+            set_variable = { Lobotomy_roll_1 = 0 }
+            set_variable = { Lobotomy_roll_2 = 0 }
+            set_variable = { Lobotomy_roll_3 = 0 }
+
+            Lobotomy_roll_pick_1 = yes
+            Lobotomy_roll_pick_2 = yes
+            Lobotomy_roll_pick_3 = yes
+            country_event = { id = lobotomy.1 }
+
+        }
+    }
+
+    KAB_lobotomy_manage_abnormality = {
+        icon = generic_occupy_territory
+        state_target = yes
+        priority = 100
+
+        visible = {
+            FROM = {
+                has_state_flag = KAB_Lobotomy_state_contained
+                has_variable = Lobotomy_state_abnormality_id
+                check_variable = { Lobotomy_state_abnormality_id > 0 }
+                NOT = { has_state_flag = KAB_Lobotomy_state_breaching }
+            }
+        }
+
+        target_trigger = {
+            FROM = {
+                is_controlled_by = ROOT
+                has_state_flag = KAB_Lobotomy_state_contained
+                check_variable = { Lobotomy_state_abnormality_id > 0 }
+                NOT = { has_state_flag = KAB_Lobotomy_state_breaching }
+            }
+        }
+
+        days_remove = 1
+
+        complete_effect = { Lobotomy_dispatch_manage_effect = yes }
+    }
+
+    # デバッグ用
+    KAB_Lobotomy_release_abnormality = {
+        icon = generic_prepare_civil_war
+        state_target = yes
+
+        visible = {
+            FROM = {
+                has_state_flag = KAB_Lobotomy_state_contained
+                has_variable = Lobotomy_state_abnormality_id
+                check_variable = { Lobotomy_state_abnormality_id > 0 }
+            }
+        }
+
+        target_trigger = {
+            FROM = {
+                is_controlled_by = ROOT
+                has_state_flag = KAB_Lobotomy_state_contained
+                check_variable = { Lobotomy_state_abnormality_id > 0 }
+            }
+        }
+
+        days_remove = 1
+
+        complete_effect = {
+            FROM = {
+                Lobotomy_clear_in_use_flag_from_current_state = yes
+                set_variable = { Lobotomy_state_abnormality_id = 0 }
+                clr_state_flag = KAB_Lobotomy_state_contained
+                set_state_flag = KAB_Lobotomy_state_breaching
+            }
+        }
+    }
+}
