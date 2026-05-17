@@ -200,7 +200,6 @@ focus_tree = {
         y = 4
         cost = 1
         completion_reward = {
-            country_event = { id = lobotomy.10 days = 1 }
             country_event = { id = industry.1 }
         }
     }
