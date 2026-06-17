@@ -1,0 +1,19 @@
+KAB_create_decision = {  #カテゴリー名で囲む
+
+	KAB_create_infantry_equipments = {
+		icon = generic_factory
+
+		#1回きりか、何度も実行できるか
+		fire_only_once = no
+
+		#必要な政治力
+		cost = 0
+		available = {
+			has_completed_focus = KAB_create_1
+		}
+
+		complete_effect = {
+			set_country_flag = KAB_create_infantry_equipments_flag
+		}
+	}
+}

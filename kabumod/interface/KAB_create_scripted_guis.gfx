@@ -1,0 +1,106 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_create_missing_texture_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_missing_texture_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_missing_texture_brighter_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_missing_texture_brighter_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_vertical_farm_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_vertical_farm_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_vertical_farm_unavailable_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_vertical_farm_unavailable_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_chocolate_factory_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_chocolate_factory_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_chocolate_factory_unavailable_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_chocolate_factory_unavailable_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_iron_refinery_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_iron_refinery_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_iron_refinery_unavailable_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_iron_refinery_unavailable_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_gold_refinery_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_gold_refinery_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_gold_refinery_unavailable_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_gold_refinery_unavailable_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_tree_farm_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_tree_farm_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_tree_farm_unavailable_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_tree_farm_unavailable_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_trap_tower_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_trap_tower_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_trap_tower_unavailable_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_trap_tower_unavailable_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_guardian_trap_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_guardian_trap_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_guardian_trap_unavailable_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_guardian_trap_unavailable_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_track_layer_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_track_layer_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_track_layer_unavailable_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_track_layer_unavailable_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_quarry_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_quarry_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_quarry_unavailable_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_quarry_unavailable_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_precision_mechanism_factory_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_precision_mechanism_factory_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_precision_mechanism_factory_unavailable_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_precision_mechanism_factory_unavailable_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_lava_generator_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_lava_generator_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_lava_generator_unavailable_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_lava_generator_unavailable_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_cloud_trolley_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_cloud_trolley_80x80.dds"
+	}
+	spriteType = {
+		name = "GFX_create_cloud_trolley_unavailable_80x80"
+		textureFile = "gfx/interface/scripted_guis/KAB_create_cloud_trolley_unavailable_80x80.dds"
+	}
+}

@@ -1,0 +1,40 @@
+add_namespace = industry
+#country_event = {
+#	id = nf.
+#	title =
+#	picture =
+#	is_triggered_only =
+#	option = {
+#		name =
+#	}
+#}
+country_event = {
+    id = industry.1
+    title = industry.1.t
+    picture = GFX_event_industry_1
+    desc = industry.1.d
+    is_triggered_only = yes
+    option = {
+        name = industry.1.a
+        set_country_flag = KAB_industry_selected_1
+    }
+    option = {
+        name = industry.1.b
+        set_country_flag = KAB_industry_selected_2
+    }
+}
+
+country_event = {
+    id = industry.0201
+    title = industry.0201.t
+    picture = GFX_event_industry_2
+    desc = industry.0201.d
+    is_triggered_only = yes
+    option = {
+        name = industry.0201.a
+        set_technology = {
+            KAB_blaze_cake_research = 1
+            KAB_rotation_research = 1
+        }
+    }
+}

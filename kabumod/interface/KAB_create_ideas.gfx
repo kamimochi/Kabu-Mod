@@ -1,0 +1,14 @@
+spriteTypes ={
+	spriteType = {
+		name = "GFX_idea_create_production_level_0"
+		textureFile = "gfx/interface/ideas/KAB_blaze_burner_smouldering.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_create_production_level_1"
+		textureFile = "gfx/interface/ideas/KAB_blaze_burner_heated.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_create_production_level_2"
+		textureFile = "gfx/interface/ideas/KAB_blaze_burner_super-heated.dds"
+	}
+}

@@ -1,0 +1,21 @@
+technologies = {
+    # 技術として追加
+    # Blaze Cake
+    KAB_blaze_cake_research = {
+        enable_equipments = {
+            KAB_blaze_cake
+            KAB_blaze_cake_product
+        }
+        research_cost = -1
+        ai_will_do = { factor = 0 }
+    }
+
+    KAB_rotation_research = {
+        enable_equipments = {
+            KAB_rotation
+            KAB_rotation_product
+        }
+        research_cost = -1
+        ai_will_do = { factor = 0 }
+    }
+}

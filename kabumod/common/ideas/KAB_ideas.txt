@@ -2,13 +2,13 @@ ideas = {
     country = { # 国家全体に適用される国民精神のカテゴリー
         KAB_one_man_army = { # 国民精神のID
             picture = generic_infantry_bonus
-            
+
             allowed = {
-                tag = KAB 
+                tag = KAB
             }
-            
+
             removal_cost = -1 # 手動で削除できちゃうらしい、知らない要素
-            
+
             # 内容↓ここはNoteBookLMに教えてもらいました。感謝。
             modifier = {
    				 # --- 基本戦闘能力 (+1000%) ---
@@ -42,10 +42,21 @@ ideas = {
    				 cas_damage_reduction = 10.0        # 近接航空支援からのダメージ軽減 [4]
     			 initiative_factor = 10.0           # イニシアチブ [4]
     			 land_night_attack = 10.0           # 夜間攻撃ペナルティの相殺 [4]
-                
+
                  # 新規徴兵・訓練を実質的に不可能にする
                  training_time_army_factor = 10.0 # 訓練時間を1000%増加（完了しなくなる）
                 conscription = -1.0             # 徴兵可能人口を-100%してゼロにする
+            }
+        }    
+	}
+
+	country = {
+    	 KAB_kamikaze_spirit = {
+        	    allowed = { tag = KAB }
+            
+        	    # 国民精神を保持している間、ルールを適用
+        	    rule = {
+        	        can_use_kamikaze_pilots = yes
             }
         }
     }

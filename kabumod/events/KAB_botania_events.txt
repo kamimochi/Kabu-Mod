@@ -109,3 +109,56 @@ country_event = {
 		name = ok
 	}
 }
+
+country_event = {
+	id = botania.201
+	title = botania.201.t
+	desc = botania.201.d
+	is_triggered_only = yes
+
+	immediate = {
+		event_target:KAB_gaia_target_state_target = {
+			add_core_of = KGA
+		}
+		if = {
+				limit = {
+					NOT = { country_exists = KGA }
+				}
+				release = KGA
+		}
+
+		if = {
+			limit = { country_exists = KGA }
+			KGA = {
+				transfer_state = event_target:KAB_gaia_target_state_target
+				set_politics = {
+					ruling_party = neutrality
+					last_election = "1936.1.1"
+					election_frequency = 48
+					elections_allowed = no
+				}
+				set_stability = 1.0
+				set_war_support = 1.0
+
+				division_template = {
+					name = "Gaia_Guardian"
+					regiments = {
+						infantry = { x = 0 y = 0}
+					}
+				}
+
+				event_target:KAB_gaia_target_state_target = {
+					create_unit = {
+						division = "name = \"Gaia Guardian\" division_template = \"Gaia_Guardian\" start_experience_factor = 1.0 start_equipment_factor = 1.0"
+						owner = KGA
+					}
+				}
+				declare_war_on = {
+					target = ROOT
+					type = annex_everything
+				}
+			}
+		}
+	}
+	option = { name = botania.201.a }
+}

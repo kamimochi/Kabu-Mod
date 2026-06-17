@@ -1,0 +1,147 @@
+# ハチャメチャ☆マイクラ&ロボトミールート
+shared_focus = {
+    id = KAB_focus_chaos_1
+    icon = GFX_focus_NORDIC_com_airforce
+    x = 10
+    y = 4
+    cost = 1
+    completion_reward = {
+        # country_event = { id = lobotomy.10 days = 1 }
+        # country_event = { id = industry.1 }
+    }
+}
+
+    ## 工業mod導入(Create)
+    shared_focus = {
+        id = KAB_create_1
+        # available = { has_country_flag = KAB_industry_selected_2 } // eventsから選ぶと有効化?
+        prerequisite = { focus = KAB_focus_chaos_1 }
+        icon = GFX_focus_NORDIC_com_civilian
+        x = 10
+        y = 5
+        cost = 1 # 10
+        completion_reward = {
+            country_event = { id = industry.0201 }
+        }
+    }
+    shared_focus = {
+        id = KAB_create_2
+        prerequisite = { focus = KAB_create_1 }
+        icon = GFX_focus_NORDIC_com_capstone_civilian # TODO: 工業っぽいアイコンにする
+        x = 10
+        y = 6
+        cost = 1 # 10
+        completion_reward = {
+
+        }
+    }
+    shared_focus = {
+        id = KAB_create_3
+        prerequisite = { focus = KAB_create_2 }
+        icon = GFX_focus_NORDIC_com_materiel
+        x = 10
+        y = 7
+        cost = 1 # 10
+        completion_reward = {
+
+        }
+    }
+    shared_focus = {
+        id = KAB_create_4
+        prerequisite = { focus = KAB_create_3 }
+        icon = GFX_focus_generic_expand_gold_mining
+        cost = 1
+        x = 12
+        y = 8
+        completion_reward = {
+            country_event = { id = create.4 }
+        }
+    }
+    shared_focus = {
+        id = KAB_create_5
+        prerequisite = { focus = KAB_create_3 }
+        icon = GFX_focus_generic_expand_gold_mining
+        cost = 1
+        x = 14
+        y = 8
+    }
+    shared_focus = {
+        id = KAB_create_6
+        prerequisite = { focus = KAB_create_3 }
+        icon = GFX_focus_generic_expand_gold_mining
+        cost = 1
+        x = 16
+        y = 8
+    }
+
+    ## ボタニア導入
+    shared_focus = {
+        id = KAB_botania_1
+        # prerequisite = { focus = KAB_create_3 }
+        icon = GFX_focus_NORDIC_com_research
+        x = 10
+        y = 8
+        cost = 1
+        completion_reward = {
+            country_event = { id = botania.1 }
+        }
+    }
+    shared_focus = {
+        id = KAB_botania_2
+        prerequisite = { focus = KAB_botania_1 }
+        icon = GFX_focus_NORDIC_com_capstone_research
+        x = 10
+        y = 9
+        cost = 1
+        completion_reward = {
+            country_event = { id = botania.2 }
+        }
+    }
+    shared_focus = {
+        id = KAB_botania_3
+        prerequisite = { focus = KAB_botania_2 }
+        icon = GFX_focus_NORDIC_com_army
+        x = 10
+        y = 10
+        cost = 1
+        completion_reward = {
+            country_event = { id = botania.3 }
+        }
+    }
+    shared_focus = {
+        id = KAB_lobotomy_1
+        prerequisite = { focus = KAB_botania_3 }
+        icon = GFX_focus_NORDIC_com_form_alliance
+        x = 10
+        y = 11
+        cost = 1
+        completion_reward = {
+            set_country_flag = Lobotomy_Corp_system_unlocked
+
+            571 = {
+                set_state_flag = Lobotomy_Corp_containment_hub
+            }
+        }
+    }
+    shared_focus = {
+        id = KAB_lobotomy_2
+        prerequisite = { focus = KAB_lobotomy_1 }
+        icon = GFX_focus_NORDIC_com_institution_1
+        x = 10
+        y = 12
+        cost = 1
+        completion_reward = {
+
+        }
+    }
+    shared_focus = {
+        id = KAB_lobotomy_3
+        prerequisite = { focus = KAB_lobotomy_2 }
+        icon = GFX_focus_NORDIC_com_institution_2
+        x = 10
+        y = 13
+        cost = 1
+        completion_reward = {
+
+        }
+    }

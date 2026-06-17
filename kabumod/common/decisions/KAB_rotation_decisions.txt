@@ -1,0 +1,40 @@
+ideology_rotation_category = {
+    ideology_cycle_mission = {
+        # 初期状態では非表示にし、NF等から強制始動させる
+        allowed = { always = no }
+        selectable_mission = no
+        
+        # 半年（180日）の設定
+        days_mission_timeout = 180
+        
+        # プレイヤーが手動で完了できないようにする（タイマーを完遂させる）
+        available = { always = no }
+
+        # タイマーが終了した時の処理
+        timeout_effect = {
+            # 現在の与党を確認し、次の政党へ交代させる
+            if = {
+                limit = { has_government = communism }
+                set_politics = { ruling_party = democratic }
+            }
+            else_if = {
+                limit = { has_government = democratic }
+                set_politics = { ruling_party = fascism }
+            }
+            else_if = {
+                limit = { has_government = fascism }
+                set_politics = { ruling_party = neutrality }
+            }
+            else = {
+                # 中道主義の場合、またはそれ以外は共産主義へ戻す
+                set_politics = { ruling_party = communism }
+            }
+
+            # 【重要】自分自身を再度呼び出し、次の180日タイマーを開始する
+            activate_mission = ideology_cycle_mission
+            
+            # 通知用のツールチップ（任意）
+            custom_effect_tooltip = ideology_rotation_tt
+        }
+    }
+}

@@ -1,1 +1,2 @@
 KAB = "countries/KAB.txt"
+KGA = "countries/KGA.txt"

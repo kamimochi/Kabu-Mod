@@ -1,0 +1,5 @@
+﻿l_english:
+ KAB_ROTATION_VAR_TOOLTIP:0 "Rotation variable\n\nProduction: [?KAB_rotation_var|Y0]\nPlanned consume: [?KAB_rotation_planned_consume_var|Y0]\nNet: [?KAB_rotation_net_var|Y0]"
+ KAB_NUM_OF_ROTATION_VAR:0 "[KAB_GetRotationVarDisplay]"
+ KAB_NUM_OF_ROTATION_VAR_WHITE:0 "[?KAB_rotation_net_var|W0]"
+ KAB_NUM_OF_ROTATION_VAR_RED:0 "§R[?KAB_rotation_net_var|0]§!"

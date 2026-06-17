@@ -34,7 +34,7 @@ set_politics = {
 	last_election = "1928.1.1"
 	election_frequency = 48
 	elections_allowed = no
-} 
+}
 
 set_popularities = {
 	democratic = 7
@@ -43,4 +43,4 @@ set_popularities = {
 	neutrality = 16
 }
 
-
+oob = "KAB_1936"

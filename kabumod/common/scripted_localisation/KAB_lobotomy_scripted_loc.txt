@@ -1,0 +1,26 @@
+defined_text = {
+    name = KAB_GetLobotomyAbnormalityName
+
+    text = {
+        trigger = { FROM = { check_variable = { Lobotomy_state_abnormality_id = 1 } } }
+        localization_key = lobotomy_abn_name_1
+    }
+    text = {
+        trigger = { FROM = { check_variable = { Lobotomy_state_abnormality_id = 2 } } }
+        localization_key = lobotomy_abn_name_2
+    }
+    text = {
+        trigger = { FROM = { check_variable = { Lobotomy_state_abnormality_id = 3 } } }
+        localization_key = lobotomy_abn_name_3
+    }
+    text = {
+        trigger = { FROM = { check_variable = { Lobotomy_state_abnormality_id = 4 } } }
+        localization_key = lobotomy_abn_name_4
+    }
+    text = {
+        trigger = { FROM = { check_variable = { Lobotomy_state_abnormality_id = 5 } } }
+        localization_key = lobotomy_abn_name_5
+    }
+
+    text = { localization_key = lobotomy_abn_name_unknown }
+}

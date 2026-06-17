@@ -1,18 +1,45 @@
 ﻿l_japanese:
-kabu_focus:0 "REこれはなんでしょう？"
+ kabu_focus:0 "REこれはなんでしょう？"
 
-KAB_focus_1:0 "雑な導入"
-KAB_focus_1_desc:0 "ねえねえ魔理沙さん/n今回は変な呼び方じゃないんだな/n世界を"
-
-
+ KAB_focus_1:0 "雑な導入"
+ KAB_focus_1_desc:0 "ねえねえ魔理沙さん\n今回は変な呼び方じゃないんだな/n世界を"
 
 
-KAB_focus_3:0 "Kabu's challenge"
-KAB_focus_3_desc:0 "霊夢「かぶさんの」/n魔理沙「ちょっといいとこ見てみたいのコーナー!!!!」"
 
-KAB_focus_kc_1:0 "じゃないわ!!!"
-KAB_focus_kc_1_desc:0 "霊夢と魔理沙に強制的にHoi4のWIP"
 
-KAB_botania:0 "ボタニアを導入"
-KAB_mana_production:0 "マナを生産"
-KAB_made_with_botania:0 "マナによるクラフト"
+ KAB_focus_3:0 "Kabu's challenge"
+ KAB_focus_3_desc:0 "霊夢「かぶさんの」\n魔理沙「ちょっといいとこ見てみたいのコーナー!!!!」"
+
+ KAB_focus_kc_1:0 "ほいのお時間ですよ"
+ KAB_focus_kc_1_desc:0 "「ぴんぽんぱんぽーん」"
+
+
+ KAB_focus_kc_3:0 "死の音楽Pt.1"
+ KAB_focus_kc_3_desc:0 "霊夢「初手アメリカ...初手ソ連?」霊夢「私の出番少なくないですか?」\n 霊夢「いつも尻拭いさせられてる気がする...」霊夢「なんたってやることがない」"
+
+ KAB_focus_kc_4:0 "かぶ領バルト"
+ KAB_focus_kc_4_desc:0 "どうやって攻めればいいかだって?\n 隣に赤い塊がいますよね?\n それを朝青龍に押し出してもらえば解決です"
+
+ KAB_focus_3:0 "Kabu's challenge"
+ KAB_focus_3_desc:0 "霊夢「かぶさんの」\n魔理沙「ちょっといいとこ見てみたいのコーナー!!!!」"
+
+ KAB_focus_kc_5:0 "特攻のすゝめ" 
+ KAB_focus_kc_5_desc:0 "WIP"
+
+
+ KAB_focus_kc_6:0 "フェンス・オブ・カブ"
+ KAB_focus_kc_6_desc:0 "「チリって長細くないですか？」\n「そうだな」\n「じゃあこの国も長細いと思うんですよ」\n「？？？？」"
+
+ KAB_CHL_faction_name:0 "#ちょび髭被害者の会"
+
+ KAB_focus_kc_7:0 "大量突撃・強化"
+
+ KAB_focus_kc_8:0 "大量突撃・真"
+
+ KAB_botania:0 "ボタニアを導入"
+ KAB_mana_production:0 "マナを生産"
+ KAB_made_with_botania:0 "マナによるクラフト"
+
+ KAB_focus_chaos_1:0 "ハエ叩き"
+ KAB_create_1:0 "工場の再定義"
+ KAB_create_2:0 "炎を灯す"

@@ -7,3 +7,19 @@
  KAB_mana_decision_desc:0 "既存の科学では解明されていない物質である"マナ"。この物質を我が国の発展に利用できるのではないか。\n\n現在のマナ: [?Root.KAB_mana_var|0]\nダイスオブフェイト所持数: [?Root.KAB_dof_var|0]"
  KAB_mana_product_decision:0 "マナの生産"
  KAB_mana_to_eqipment:0 "マナによる装備生産"
+
+
+
+
+ KAB_lobotomy_manage_abnormality:0 "[FROM.GetName]の[KAB_GetLobotomyAbnormalityName]を管理"
+
+ lobotomy_abn_name_1:0 "たった一つの罪と何百もの善"
+ lobotomy_abn_name_2:0 "オールドレディ"
+ lobotomy_abn_name_3:0 "大鳥"
+ lobotomy_abn_name_4:0 "母なるクモ"
+ lobotomy_abn_name_5:0 "ペスト医師"
+ lobotomy_abn_name_unknown:0 "未確認アブノーマリティ"
+
+
+ KAB_lobotomy_state_managing_abnormality:0 "アブノーマリティ管理中"
+ KAB_lobotomy_state_managing_abnormality_desc:0 "収容中アブノーマリティの管理により、州の戦域環境が変化している。"

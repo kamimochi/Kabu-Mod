@@ -1,151 +1,297 @@
 focus_tree = {
-	id = kabu_focus			#ねえねえ魔理沙							
-	
-	country = {												 
+	id = kabu_focus			#ねえねえ魔理沙
+
+	country = {
 		factor = 0
 		modifier = {
 			add = 10
 			tag = KAB
 		}
 	}
-	
-	default = no											 
+
+	default = no
 	#ここでは}で〆ない
 
-    
+
     focus = {
-        id = KAB_focus_1 
-        icon = GFX_goal_generic_position_armies 
+        id = KAB_focus_1
+        icon = GFX_goal_generic_position_armies
         x = 10 # 横位置
         y = 0 # 縦位置
-        cost = 5 
+        cost = 5
 
-        
+
         completion_reward = {
-            add_political_power = 150 
+            add_political_power = 150
         }
     }
 
     #############################################
     #第2ツリー
 	focus = {
-        id = KAB_focus_2    # 共産√？
-        prerequisite = { focus = KAB_focus_1 } #前提条件
-        mutually_exclusive = { focus = KAB_focus_3 focus = KAB_focus_4 focus = KAB_focus_5  } #相互排他
-        icon = GFX_goal_generic_production 
-        x = 7 
-        y = 1  
-        cost = 5
-        
-        completion_reward = {
-            add_tech_bonus = {
-                name = "KAB_industrial_bonus"
-                bonus = 0.1
-                uses = 1
-                category = industry
-            }
-        }
-    }
-		focus = {
-        id = KAB_focus_3    #動画ネタ1？Hoi4？
-        prerequisite = { focus = KAB_focus_1 } #前提条件
-		mutually_exclusive = { focus = KAB_focus_2 focus = KAB_focus_4 focus = KAB_focus_5  } #相互排他
-        icon = GFX_goal_generic_production 
-        x = 9 
-        y = 1  
-        cost = 5
-        
-        completion_reward = {
-            add_political_power = 150
-        }
-    }
-    		focus = {
-        id = KAB_focus_4    #動画ネタ2？Kabu's Challenge？
-        prerequisite = { focus = KAB_focus_1 } #前提条件
-		mutually_exclusive = { focus = KAB_focus_2 focus = KAB_focus_3 focus = KAB_focus_5  } #相互排他
-        icon = GFX_goal_generic_production 
-        x = 11 
-        y = 1  
-        cost = 5
-        
-        completion_reward = {
-            add_tech_bonus = {
-                name = "KAB_industrial_bonus"
-                bonus = 0.1
-                uses = 1
-                category = industry
-            }
-        }
-    }
-        		focus = {
-        id = KAB_focus_5    #ファシ√？
-        prerequisite = { focus = KAB_focus_1 } #前提条件
-		mutually_exclusive = { focus = KAB_focus_2 focus = KAB_focus_3 focus = KAB_focus_4  } #相互排他
-        icon = GFX_goal_generic_production 
-        x = 13 
-        y = 1  
-        cost = 5
-        
-        completion_reward = {
-            add_tech_bonus = {
-                name = "KAB_industrial_bonus"
-                bonus = 0.1
-                uses = 1
-                category = industry
-            }
-        }
-    }
+		id = KAB_focus_2
+		icon = generic_production
+		x = 7
+		y = 1
+		cost = 5
+		prerequisite = { focus = KAB_focus_1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
+		completion_reward = {
+			add_tech_bonus = {
+			                name = "KAB_industrial_bonus"
+			                bonus = 0.1
+			                uses = 1
+			                category = industry
+			            }
+		}
 
-    
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = KAB_focus_3
+		icon = generic_production
+		x = 9
+		y = 1
+		cost = 5
+		prerequisite = { focus = KAB_focus_1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_tech_bonus = {
+			                name = "KAB_industrial_bonus"
+			                bonus = 0.1
+			                uses = 1
+			                category = industry
+			            }
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	focus = {
+		id = KAB_focus_4
+		icon = generic_production
+		x = 11
+		y = 1
+		cost = 5
+		prerequisite = { focus = KAB_focus_1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_tech_bonus = {
+			                name = "KAB_industrial_bonus"
+			                bonus = 0.1
+			                uses = 1
+			                category = industry
+			            }
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+ #########################
+ #「この世界は俺の世界√」、圧倒的なハチャメチャ度合いを作れるようにに頑張ります
+ #元ネタはEurope in my Earth
+	focus = {
+		id = KAB_focus_5
+		icon = generic_production
+		x = 13
+		y = 1
+		cost = 5
+		prerequisite = { focus = KAB_focus_1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_tech_bonus = {
+			                name = "KAB_industrial_bonus"
+			                bonus = 0.1
+			                uses = 1
+			                category = industry
+			            }
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
     #############################################
     #                   動画√                   #
     #############################################
 
 
-    #ここで時限性ディシジョンを制作、Kabu's Challengeのやった国が次々に強化されて我が国に宣戦してくる。√的にはミッテルアフリカ発狂√の雰囲気
-        focus = {
-        id = KAB_focus_kc_1    #動画√１本NF
-		available = {#変数的に使用できるので政治力x以上や戦争している場合など何でも可能
-        has_completed_focus = KAB_focus_3 # prerequisite(前提条件)と同じ動作、線が消える
-        }
-        icon = GFX_goal_generic_production 
-        x = 17 
-        y = 0 
-        cost = 5
-        completion_reward = {
-            add_tech_bonus = {
-                name = "KAB_industrial_bonus"
-                bonus = 0.1
-                uses = 1
-                category = industry
-            }
+		#Hoi4√の始まり、「ほいのお時間ですよ」
+
+		## これニュース・イベント発生には問題がないがUIが崩れている、治す！
+	focus = {
+		id = KAB_focus_kc_1
+		icon = KAB_nf_kc_1
+		x = 17
+		y = 4
+		cost = 5
+
+		completion_reward = {
+		country_event = { id = nf_news.1 hours = 1 }
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	#focus = {
+	#	id = KAB_focus_kc_2
+	#	icon = generic_position_armies
+	#	x = 19
+	#	y = 5
+	#	cost = 5
+	#	prerequisite = { focus = KAB_focus_kc_1 }
+	#	search_filters = { FOCUS_FILTER_POLITICAL }
+	#
+	#		completion_reward = {
+	#			add_political_power = 150
+	#		}
+	#
+	#		ai_will_do = {
+	#			base = 1
+	#		}
+	#	}
+
+#イデオロギーシャトルランが元ネタ、ちゃんとイデオロギーシャトルランが半年に一回始まります(動画より高頻度)
+	focus = {
+		id = KAB_focus_kc_3 
+		icon = GFX_SOV_the_onslaught_on_colonialism_ccp_2d_sov_compatibility
+		prerequisite = { focus = KAB_focus_kc_1 }
+		x = 15
+		y = 5
+		cost = 10
+		completion_reward = {
+ 		activate_mission = ideology_cycle_mission
+    }
+}
+
+#初手バルト動画が元ネタ
+	focus = {
+		id = KAB_focus_kc_4
+		icon = GFX_SOV_secure_the_baltics_ccp_2d_sov_compatibility
+		x = 17
+		y = 5
+		cost = 10
+		prerequisite = { focus = KAB_focus_kc_1 }
+		completion_reward = {
+    	EST = {
+        	every_owned_state = {
+            	add_claim_by = ROOT 
+        	  		}
+    		  }
+		LAT = {
+        	every_owned_state = {
+            	add_claim_by = ROOT 
+        	  		}
+    		  }
+		LIT = {
+        	every_owned_state = {
+            	add_claim_by = ROOT 
+        	  		}
+    		  }
+		}
+	}
+	# 特攻のすゝめ
+	focus = {
+		id = KAB_focus_kc_5 
+		icon = GFX_focus_generic_japanese_imperial_glory
+		prerequisite = { focus = KAB_focus_kc_4 }
+		x = 17
+		y = 6
+		cost = 10
+		completion_reward = {
+ 		set_rule = { 
+            can_use_kamikaze_pilots = yes 
         }
     }
+}
+	# フェンス・オブ・カブ
+	focus = {
+		id = KAB_focus_kc_6 
+		icon = GFX_focus_generic_befriend_chile
+		prerequisite = { focus = KAB_focus_kc_5 }
+		x = 17
+		y = 7
+		cost = 10
 
+  		  completion_reward = {
+        # 1. 自身の国家(KAB)をリーダーとする新しい陣営を設立する
+        # "KAB_CHL_faction_name" はローカライゼーション用のキー（管理用の名前）です
+        create_faction = "KAB_CHL_faction_name"
 
-    #######################################
-    #後々Kabu's Challengeの救済(自己バフ)ツリーにする予定
-        focus = {
-        id = KAB_focus_kc_2 
-        prerequisite = { focus = KAB_focus_kc_1 } #前提条件
-        icon = GFX_goal_generic_position_armies 
-        x = 17 # 横位置
-        y = 1 # 縦位置
-        cost = 5 
-
+        # チリ陣営加入
+        add_to_faction = CHL
         
+        # ※ もしチリがすでに他の陣営にいる場合を考慮するなら、以下のように先に脱退させることもできます。
+        # CHL = {
+        #     remove_from_faction = yes # 現在の陣営から脱退
+        #     add_to_faction = ROOT     # ROOT(この方針を進めたKAB)の陣営に加入
+        # }
+		CHL = {
+        	every_owned_state = {
+            	add_claim_by = ROOT 
+        	  		}
+    		  }
+    	}
+    }
+	#大量突撃・強化
+	focus = {
+		id = KAB_focus_kc_7 
+		icon = GFX_focus_generic_full_employment
+		prerequisite = { focus = KAB_focus_kc_5 }
+		x = 19
+		y = 6
+		cost = 10
+		completion_reward = {
+		# 国家方針完了時に、国民精神「大量突撃」を付与
+		add_ideas = n_mass_assault_spirit
+	}
+}
+	#大量突撃・真
+	focus = {
+		id = KAB_focus_kc_8 
+		icon = GFX_focus_generic_army_attack
+		prerequisite = { focus = KAB_focus_kc_7 }
+		x = 21
+		y = 6
+		cost = 10
+		completion_reward = {
+		# 国家方針完了時に、国民精神「大量突撃・真」を付与
+		add_ideas = mass_assault_spirit
+	}
+}
+
+
+    #上記ツリーと統合予定、どうしようか
+        focus = {
+        id = KAB_focus_kc_2
+        prerequisite = { focus = KAB_focus_kc_1 } #前提条件
+        icon = GFX_goal_generic_position_armies
+        x = 19 # 横位置
+        y = 5 # 縦位置
+        cost = 5
+
+
         completion_reward = {
-            declare_war_on = { target = ITA type = annex_everything }
             add_political_power = 150
-            activate_mission = KAB_war_1_ita_mission
-            set_country_flag = unlock_kc_decision_flag #ディシジョン開始を開始するフラグ
         }
     }
 
 
-
-    #######################################################
+	
+    #######################################
 	# ボタニア関連を仮置き
 	focus = {
 		id = KAB_botania
@@ -188,7 +334,7 @@ focus_tree = {
 	focus = {
 		id = KAB_furushichochohuka # 本来は軍需追加NFだが、圧縮用に追加
 		icon = GFX_focus_generic_industry_1
-		x = 22 
+		x = 25
 		y = 0
 		cost = 1
 		completion_reward = {
@@ -196,4 +342,7 @@ focus_tree = {
 		}
 	}
 
+    # ハチャメチャ☆マイクラ&ロボトミールート
+    shared_focus = KAB_focus_chaos_1
+    shared_focus = KAB_botania_1 # 仮
 }#こっちですべてを}で〆る

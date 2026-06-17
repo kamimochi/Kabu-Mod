@@ -1,0 +1,176 @@
+ideas = {
+	country = {
+		KAB_create_production_level_0 = {
+			picture = GFX_idea_create_production_level_0
+			allowed = {
+				tag = KAB
+			}
+			removal_cost = -1
+			modifier = {
+
+			}
+		}
+		KAB_create_production_level_1 = {
+			picture = GFX_idea_create_production_level_1
+			allowed = {
+				tag = KAB
+			}
+			removal_cost = -1
+			modifier = {
+
+			}
+		}
+		KAB_create_production_level_2 = {
+			picture = GFX_idea_create_production_level_2
+			allowed = {
+				tag = KAB
+			}
+			removal_cost = -1
+			modifier = {
+
+			}
+		}
+	}
+	hidden_ideas = {
+		KAB_create_vertical_farm = {
+			picture = GFX_idea_unknown
+			allowed = {
+				tag = KAB
+			}
+			removal_cost = -1
+			modifier = {
+				stability_weekly = 0.005
+				compliance_gain = 0.1
+			}
+		}
+		KAB_create_chocolate_factory = {
+			picture = GFX_idea_unknown
+			allowed = {
+				tag = KAB
+			}
+			removal_cost = -1
+			modifier = {
+				war_support_weekly = 0.005
+				supply_factor = 0.8
+				army_org_factor = 0.3
+				army_org_regain = 0.5
+				resistance_target = 0.5
+			}
+		}
+		KAB_create_iron_refinery = {
+			picture = GFX_idea_unknown
+			allowed = {
+				tag = KAB
+			}
+			removal_cost = -1
+			modifier = {
+				country_resource_steel = 150
+			}
+		}
+		KAB_create_gold_refinery = {
+			picture = GFX_idea_unknown
+			allowed = {
+				tag = KAB
+			}
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.6
+			}
+		}
+		KAB_create_quarry = {
+			picture = GFX_idea_unknown
+			allowed = {
+				tag = KAB
+			}
+			removal_cost = -1
+			modifier = {
+				local_resources_factor = 0.5
+				production_lack_of_resource_penalty_factor = -0.5
+			}
+		}
+		KAB_create_tree_farm = {
+			picture = GFX_idea_unknown
+			allowed = {
+				tag = KAB
+			}
+			removal_cost = -1
+			modifier = {
+				factory_energy_consumption = -0.8
+				country_resource_coal = 100
+			}
+		}
+		KAB_create_trap_tower = {
+			picture = GFX_idea_unknown
+			allowed = {
+				tag = KAB
+			}
+			removal_cost = -1
+			modifier = {
+				experience_gain_army = 0.5
+				experience_gain_air = 0.5
+				experience_gain_navy = 0.5
+				land_mastery_gain_factor = 0.4
+				air_mastery_gain_factor = 0.4
+				naval_mastery_gain_factor = 0.4
+			}
+		}
+		KAB_create_track_layer = {
+			picture = GFX_idea_unknown
+			allowed = {
+				tag = KAB
+			}
+			removal_cost = -1
+			modifier = {
+				production_speed_rail_way_factor = 3
+				production_speed_supply_node_factor = 3
+				offence = 0.1
+			}
+		}
+		KAB_create_guardian_trap = {
+			picture = GFX_idea_unknown
+			allowed = {
+				tag = KAB
+			}
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.5
+			}
+		}
+		KAB_create_lava_generator = {
+			picture = GFX_idea_unknown
+			allowed = {
+				tag = KAB
+			}
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 1
+				industrial_capacity_dockyard = 1
+			}
+		}
+		KAB_create_precision_mechanism_factory = {
+			picture = GFX_idea_unknown
+			allowed = {
+				tag = KAB
+			}
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.3
+				scientist_research_bonus_factor = 0.5
+				scientist_xp_gain_factor = 0.5
+				production_factory_max_efficiency_factor = 0.3
+				production_factory_start_efficiency_factor = 0.3
+				line_change_production_efficiency_factor = 0.3
+			}
+		}
+		KAB_create_cloud_trolley = {
+			picture = GFX_idea_unknown
+			allowed = {
+				tag = KAB
+			}
+			removal_cost = -1
+			modifier = {
+				cas_damage_reduction = 0.8
+			}
+		}
+	}
+}

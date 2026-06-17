@@ -1,0 +1,12 @@
+defined_text = {
+    name = KAB_GetRotationVarDisplay
+
+    text = {
+        trigger = { has_country_flag = KAB_rotation_var_insufficient_flag }
+        localization_key = KAB_NUM_OF_ROTATION_VAR_RED
+    }
+
+    text = {
+        localization_key = KAB_NUM_OF_ROTATION_VAR_WHITE
+    }
+}
