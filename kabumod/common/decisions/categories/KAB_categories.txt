@@ -32,7 +32,7 @@ KAB_mana_decision = {
     }
     visible = {
         original_tag = KAB
-        has_completed_focus = KAB_botania
+        has_completed_focus = KAB_botania_1
     }
 }
 KAB_mana_product_decision = {
@@ -43,7 +43,7 @@ KAB_mana_product_decision = {
 	}
 	visible = {
 		original_tag = KAB
-		has_completed_focus = KAB_mana_production
+		has_completed_focus = KAB_botania_2
 	}
 }
 KAB_mana_to_eqipment = {
@@ -54,7 +54,7 @@ KAB_mana_to_eqipment = {
 	}
 	visible = {
 		original_tag = KAB
-		has_completed_focus = KAB_made_with_botania
+		has_completed_focus = KAB_botania_3
 	}
 }
 KAB_asshuku = {

@@ -47,5 +47,17 @@ ideas = {
                  training_time_army_factor = 10.0 # 訓練時間を1000%増加（完了しなくなる）
                 conscription = -1.0             # 徴兵可能人口を-100%してゼロにする
             }
-        }    }
+        }    
+	}
+
+	country = {
+    	 KAB_kamikaze_spirit = {
+        	    allowed = { tag = KAB }
+            
+        	    # 国民精神を保持している間、ルールを適用
+        	    rule = {
+        	        can_use_kamikaze_pilots = yes
+            }
+        }
+    }
 }

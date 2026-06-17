@@ -1,0 +1,55 @@
+add_namespace = nf_news
+
+# 1個目
+country_event = {
+    id = nf_news.1
+    title = nf_news.1.t
+    desc = nf_news.1.d
+    picture = GFX_news_event_001
+    is_triggered_only = yes
+
+    option = {
+        name = nf_news.1.a
+        country_event = { id = nf_news.2 } 
+    }
+}
+
+# 2個目
+country_event = {
+    id = nf_news.2
+    title = nf_news.2.t
+    desc = nf_news.2.d
+    picture = GFX_news_event_002
+    is_triggered_only = yes
+
+    option = {
+        name = nf_news.2.a
+        country_event = { id = nf_news.3 }
+    }
+}
+
+# 3個目
+country_event = {
+    id = nf_news.3
+    title = nf_news.3.t
+    desc = nf_news.3.d
+    picture = GFX_news_event_003
+    is_triggered_only = yes
+    
+    option = {
+        name = nf_news.3.a
+    }
+}
+
+# 4.フェンスオブチリ
+country_event = {
+    id = nf_news.4
+    title = nf_news.4.t
+    desc = nf_news.4.d
+    picture = GFX_kc_chl
+    is_triggered_only = yes
+
+    option = {
+        name = nf_news.4.a 
+    }
+}

@@ -1,0 +1,88 @@
+ideas = {
+	country = {
+		mass_assault_spirit = {
+			allowed = {
+				always = yes
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			picture = generic_mass_mobilization # アイコン画像（バニラのもの）
+
+			modifier = {
+				# 最大立案 +20%
+				max_planning = 0.20
+
+				# 移動による指揮統制力の減少 -50%
+				org_loss_when_moving = -0.50
+
+				# 最大陣地強度(塹壕) +5
+				max_dig_in = 5
+
+				# 物資補給猶予 +720時間 (単位は時間です)
+				no_supply_grace = 720
+
+				# 補給切れペナルティ -10%
+				out_of_supply_factor = -0.10
+
+				# 物資消費 -50%
+				supply_consumption_factor = -0.50
+
+				# 増援確率 +12% (「造園確立」を増援確率と解釈)
+				land_reinforce_rate = 0.12
+
+				# 指揮統制率 (「指揮等成立120」を解釈)
+				# 割合で+12%にする場合: 0.12 (120%にしたい場合は 1.20 としてください)
+				army_org_factor = 0.12
+				# もしくは、指揮統制の実数値を+120したい場合は、下記を有効（#を外す）にしてください
+				army_org = 120
+
+				# 突破 +20%
+				breakthrough_factor = 0.20
+
+				# ── 以下は「+α」の追加バフ効果（お好みに合わせて調整してください） ──
+				dig_in_speed_factor = 0.20     # 塹壕構築速度 +20%
+				army_morale_factor = 0.10       # 師団回復率 +10%
+				recovery_rate_factor = 0.10     # 指揮統制率回復力 +10%
+			}
+		}
+	}
+}
+
+ideas = {
+	country = {
+		n_mass_assault_spirit = {
+			allowed = {
+				always = yes
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			picture = generic_mass_mobilization # お好みのアイコンに変更可能です
+
+			modifier = {
+				# 対人攻撃を「元の値の11倍」にします（+1000%）
+				# もし「追加で+1100%（合計12倍）」にしたい場合は 11.0 に変更してください
+				soft_attack_factor = 10.0
+			}
+
+			# 【方法A】国民精神が付与された時点で、直接戦闘幅を -1.5 します
+			# 歩兵・自動車化・機械化の大隊カテゴリに対して個別に反映させます
+			# categories = {
+			#	infantry = {
+			#		combat_width = -1.5
+			#	}
+			#	motorized = {
+			#		combat_width = -1.5
+			#	}
+			#	mechanized = {
+			#		combat_width = -1.5
+			#	}
+			#}
+		}
+	}
+}

@@ -22,7 +22,7 @@ equipments = {
         lend_lease_cost = 2
 
 
-        build_cost_ic = 0.1
+        build_cost_ic = 0.05
         resources = {}
     }
 
@@ -50,6 +50,9 @@ equipments = {
         active = yes
 
         lend_lease_cost = 2
+
+
+        build_cost_ic = 0.01
     }
 
     KAB_rotation_product = {

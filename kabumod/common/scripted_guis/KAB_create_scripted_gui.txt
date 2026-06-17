@@ -394,41 +394,21 @@ scripted_gui = {
 				if = {
 					limit = { has_country_flag = kab_selecting_slot_1 }
 					set_country_flag = kab_slot_1_has_vertical_farm
-					add_dynamic_modifier = {
-						modifier = KAB_create_vertical_farm_dm
-						days = -1
-					}
-					remove_ideas = The_Fruit_of_Grisaia
 					clr_country_flag = kab_selecting_slot_1
 				}
 				if = {
 					limit = { has_country_flag = kab_selecting_slot_2 }
 					set_country_flag = kab_slot_2_has_vertical_farm
-					add_dynamic_modifier = {
-						modifier = KAB_create_vertical_farm_dm
-						days = -1
-					}
-					remove_ideas = The_Fruit_of_Grisaia
 					clr_country_flag = kab_selecting_slot_2
 				}
 				if = {
 					limit = { has_country_flag = kab_selecting_slot_3 }
 					set_country_flag = kab_slot_3_has_vertical_farm
-					add_dynamic_modifier = {
-						modifier = KAB_create_vertical_farm_dm
-						days = -1
-					}
-					remove_ideas = The_Fruit_of_Grisaia
 					clr_country_flag = kab_selecting_slot_3
 				}
 				if = {
 					limit = { has_country_flag = kab_selecting_slot_4 }
 					set_country_flag = kab_slot_4_has_vertical_farm
-					add_dynamic_modifier = {
-						modifier = KAB_create_vertical_farm_dm
-						days = -1
-					}
-					remove_ideas = The_Fruit_of_Grisaia
 					clr_country_flag = kab_selecting_slot_4
 				}
 
@@ -450,41 +430,21 @@ scripted_gui = {
 				if = {
 					limit = { has_country_flag = kab_selecting_slot_1 }
 					set_country_flag = kab_slot_1_has_chocolate_factory
-					add_dynamic_modifier = {
-						modifier = KAB_create_chocolate_factory_dm
-						days = -1
-					}
-					remove_ideas = Key_of_the_Kings_Law
 					clr_country_flag = kab_selecting_slot_1
 				}
 				if = {
 					limit = { has_country_flag = kab_selecting_slot_2 }
 					set_country_flag = kab_slot_2_has_chocolate_factory
-					add_dynamic_modifier = {
-						modifier = KAB_create_chocolate_factory_dm
-						days = -1
-					}
-					remove_ideas = Key_of_the_Kings_Law
 					clr_country_flag = kab_selecting_slot_2
 				}
 				if = {
 					limit = { has_country_flag = kab_selecting_slot_3 }
 					set_country_flag = kab_slot_3_has_chocolate_factory
-					add_dynamic_modifier = {
-						modifier = KAB_create_chocolate_factory_dm
-						days = -1
-					}
-					remove_ideas = Key_of_the_Kings_Law
 					clr_country_flag = kab_selecting_slot_3
 				}
 				if = {
 					limit = { has_country_flag = kab_selecting_slot_4 }
 					set_country_flag = kab_slot_4_has_chocolate_factory
-					add_dynamic_modifier = {
-						modifier = KAB_create_chocolate_factory_dm
-						days = -1
-					}
-					remove_ideas = Key_of_the_Kings_Law
 					clr_country_flag = kab_selecting_slot_4
 				}
 
@@ -753,16 +713,16 @@ scripted_gui = {
 
 			# --- 枠から装置を外す（クリックで解除） ---
 			# 立体農場
-			slot_1_vertical_farm_icon_click = { clr_country_flag = kab_slot_1_has_vertical_farm clr_country_flag = kab_has_vertical_farm remove_dynamic_modifier = { modifier = KAB_create_vertical_farm_dm } remove_ideas = The_Fruit_of_Grisaia }
-			slot_2_vertical_farm_icon_click = { clr_country_flag = kab_slot_2_has_vertical_farm clr_country_flag = kab_has_vertical_farm remove_dynamic_modifier = { modifier = KAB_create_vertical_farm_dm } remove_ideas = The_Fruit_of_Grisaia }
-			slot_3_vertical_farm_icon_click = { clr_country_flag = kab_slot_3_has_vertical_farm clr_country_flag = kab_has_vertical_farm remove_dynamic_modifier = { modifier = KAB_create_vertical_farm_dm } remove_ideas = The_Fruit_of_Grisaia }
-			slot_4_vertical_farm_icon_click = { clr_country_flag = kab_slot_4_has_vertical_farm clr_country_flag = kab_has_vertical_farm remove_dynamic_modifier = { modifier = KAB_create_vertical_farm_dm } remove_ideas = The_Fruit_of_Grisaia }
+			slot_1_vertical_farm_icon_click = { clr_country_flag = kab_slot_1_has_vertical_farm clr_country_flag = kab_has_vertical_farm }
+			slot_2_vertical_farm_icon_click = { clr_country_flag = kab_slot_2_has_vertical_farm clr_country_flag = kab_has_vertical_farm }
+			slot_3_vertical_farm_icon_click = { clr_country_flag = kab_slot_3_has_vertical_farm clr_country_flag = kab_has_vertical_farm }
+			slot_4_vertical_farm_icon_click = { clr_country_flag = kab_slot_4_has_vertical_farm clr_country_flag = kab_has_vertical_farm }
 
 			# チョコレート工場
-			slot_1_chocolate_factory_icon_click = { clr_country_flag = kab_slot_1_has_chocolate_factory clr_country_flag = kab_has_chocolate_factory remove_dynamic_modifier = { modifier = KAB_create_chocolate_factory_dm } remove_ideas = Key_of_the_Kings_Law }
-			slot_2_chocolate_factory_icon_click = { clr_country_flag = kab_slot_2_has_chocolate_factory clr_country_flag = kab_has_chocolate_factory remove_dynamic_modifier = { modifier = KAB_create_chocolate_factory_dm } remove_ideas = Key_of_the_Kings_Law }
-			slot_3_chocolate_factory_icon_click = { clr_country_flag = kab_slot_3_has_chocolate_factory clr_country_flag = kab_has_chocolate_factory remove_dynamic_modifier = { modifier = KAB_create_chocolate_factory_dm } remove_ideas = Key_of_the_Kings_Law }
-			slot_4_chocolate_factory_icon_click = { clr_country_flag = kab_slot_4_has_chocolate_factory clr_country_flag = kab_has_chocolate_factory remove_dynamic_modifier = { modifier = KAB_create_chocolate_factory_dm } remove_ideas = Key_of_the_Kings_Law }
+			slot_1_chocolate_factory_icon_click = { clr_country_flag = kab_slot_1_has_chocolate_factory clr_country_flag = kab_has_chocolate_factory }
+			slot_2_chocolate_factory_icon_click = { clr_country_flag = kab_slot_2_has_chocolate_factory clr_country_flag = kab_has_chocolate_factory }
+			slot_3_chocolate_factory_icon_click = { clr_country_flag = kab_slot_3_has_chocolate_factory clr_country_flag = kab_has_chocolate_factory }
+			slot_4_chocolate_factory_icon_click = { clr_country_flag = kab_slot_4_has_chocolate_factory clr_country_flag = kab_has_chocolate_factory }
 
 			# 鉄精製所
 			slot_1_iron_refinery_icon_click = { clr_country_flag = kab_slot_1_has_iron_refinery clr_country_flag = kab_has_iron_refinery }

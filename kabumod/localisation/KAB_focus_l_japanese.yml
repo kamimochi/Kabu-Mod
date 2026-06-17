@@ -10,8 +10,31 @@
  KAB_focus_3:0 "Kabu's challenge"
  KAB_focus_3_desc:0 "霊夢「かぶさんの」\n魔理沙「ちょっといいとこ見てみたいのコーナー!!!!」"
 
- KAB_focus_kc_1:0 "じゃないわ!!!"
- KAB_focus_kc_1_desc:0 "霊夢と魔理沙に強制的にHoi4のWIP"
+ KAB_focus_kc_1:0 "ほいのお時間ですよ"
+ KAB_focus_kc_1_desc:0 "「ぴんぽんぱんぽーん」"
+
+
+ KAB_focus_kc_3:0 "死の音楽Pt.1"
+ KAB_focus_kc_3_desc:0 "霊夢「初手アメリカ...初手ソ連?」霊夢「私の出番少なくないですか?」\n 霊夢「いつも尻拭いさせられてる気がする...」霊夢「なんたってやることがない」"
+
+ KAB_focus_kc_4:0 "かぶ領バルト"
+ KAB_focus_kc_4_desc:0 "どうやって攻めればいいかだって?\n 隣に赤い塊がいますよね?\n それを朝青龍に押し出してもらえば解決です"
+
+ KAB_focus_3:0 "Kabu's challenge"
+ KAB_focus_3_desc:0 "霊夢「かぶさんの」\n魔理沙「ちょっといいとこ見てみたいのコーナー!!!!」"
+
+ KAB_focus_kc_5:0 "特攻のすゝめ" 
+ KAB_focus_kc_5_desc:0 "WIP"
+
+
+ KAB_focus_kc_6:0 "フェンス・オブ・カブ"
+ KAB_focus_kc_6_desc:0 "「チリって長細くないですか？」\n「そうだな」\n「じゃあこの国も長細いと思うんですよ」\n「？？？？」"
+
+ KAB_CHL_faction_name:0 "#ちょび髭被害者の会"
+
+ KAB_focus_kc_7:0 "大量突撃・強化"
+
+ KAB_focus_kc_8:0 "大量突撃・真"
 
  KAB_botania:0 "ボタニアを導入"
  KAB_mana_production:0 "マナを生産"

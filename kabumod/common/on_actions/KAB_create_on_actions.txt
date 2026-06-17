@@ -23,67 +23,69 @@ on_actions = {
 
     on_daily_KAB = {
         effect = {
-            if = {
-                limit = {
-                    has_country_flag = KAB_create_infantry_equipments_flag
-                }
-                set_variable = {
-                    KAB_current_blaze_cake_stock_var = var:num_equipment@KAB_blaze_cake_product
-                }
+            # if = {
+            #     limit = {
+            #         has_country_flag = KAB_create_infantry_equipments_flag
+            #     }
+            #     set_variable = {
+            #         KAB_current_blaze_cake_stock_var = var:num_equipment@KAB_blaze_cake_product
+            #     }
 
-                if = {
-                    limit = {
-                        has_variable = KAB_prev_blaze_cake_stock_var
-                    }
+            #     if = {
+            #         limit = {
+            #             has_variable = KAB_prev_blaze_cake_stock_var
+            #         }
 
-                    set_variable = { # 差分計算
-                        KAB_daily_blaze_cake_production_var = var:KAB_current_blaze_cake_stock_var
-                    }
-                    set_variable = {
-                        KAB_prev_blaze_cake_stock_neg_var = var:KAB_prev_blaze_cake_stock_var
-                    }
-                    multiply_variable = {
-                        var = KAB_prev_blaze_cake_stock_neg_var
-                        value = -1
-                    }
-                    add_to_variable = {
-                        var = KAB_daily_blaze_cake_production_var
-                        value = var:KAB_prev_blaze_cake_stock_neg_var
-                    }
+            #         set_variable = { # 差分計算
+            #             KAB_daily_blaze_cake_production_var = var:KAB_current_blaze_cake_stock_var
+            #         }
+            #         set_variable = {
+            #             KAB_prev_blaze_cake_stock_neg_var = var:KAB_prev_blaze_cake_stock_var
+            #         }
+            #         multiply_variable = {
+            #             var = KAB_prev_blaze_cake_stock_neg_var
+            #             value = -1
+            #         }
+            #         add_to_variable = {
+            #             var = KAB_daily_blaze_cake_production_var
+            #             value = var:KAB_prev_blaze_cake_stock_neg_var
+            #         }
 
-                    if = {
-                        limit = {
-                            check_variable = {
-                                var:KAB_daily_blaze_cake_production_var > 0
-                            }
-                        }
+            #         if = {
+            #             limit = {
+            #                 check_variable = {
+            #                     var:KAB_daily_blaze_cake_production_var > 0
+            #                 }
+            #             }
 
-                        set_variable = {
-                            KAB_cake_to_infantry_var = var:KAB_daily_blaze_cake_production_var
-                        }
-                        multiply_variable = {
-                            var = KAB_cake_to_infantry_var
-                            value = -0.2 # 20%を歩兵装備に変換
-                        }
-                        add_equipment_to_stockpile = {
-                            type = KAB_blaze_cake_product
-                            amount = KAB_cake_to_infantry_var
-                        }
-                        multiply_variable = {
-                            var = KAB_cake_to_infantry_var
-                            value = -1
-                        }
-                        add_equipment_to_stockpile = {
-                            type = infantry_equipment
-                            amount = KAB_cake_to_infantry_var
-                        }
-                    }
-                }
+            #             set_variable = {
+            #                 KAB_cake_to_infantry_var = var:KAB_daily_blaze_cake_production_var
+            #             }
+            #             multiply_variable = {
+            #                 var = KAB_cake_to_infantry_var
+            #                 value = -0.2 # 20%を歩兵装備に変換
+            #             }
+            #             add_equipment_to_stockpile = {
+            #                 type = KAB_blaze_cake_product
+            #                 amount = KAB_cake_to_infantry_var
+            #             }
+            #             multiply_variable = {
+            #                 var = KAB_cake_to_infantry_var
+            #                 value = -1
+            #             }
+            #             add_equipment_to_stockpile = {
+            #                 type = infantry_equipment
+            #                 amount = KAB_cake_to_infantry_var
+            #             }
+            #         }
+            #     }
 
-                set_variable = {
-                    KAB_prev_blaze_cake_stock_var = var:num_equipment@KAB_blaze_cake_product
-                }
-            }
+            #     set_variable = {
+            #         KAB_prev_blaze_cake_stock_var = var:num_equipment@KAB_blaze_cake_product
+            #     }
+            # }
+
+
             # 回転システム
             if = {
                 limit = {
@@ -120,70 +122,83 @@ on_actions = {
                 }
 
                 # 回転変数の内部消費システム
-                # フラグに応じて消費予定値を積み上げ、足りるときだけ対応バフを付与する
+                # スロット内contraptionの消費量を積み上げ、日毎生産量で賄えるときだけ対応バフを付与する
                 set_variable = {
                     KAB_rotation_planned_consume_var = 0
                 }
+                set_variable = { KAB_rotation_consume_vertical_farm_var = 1 }
+                set_variable = { KAB_rotation_consume_chocolate_factory_var = 1 }
+                set_variable = { KAB_rotation_consume_iron_refinery_var = 1 }
+                set_variable = { KAB_rotation_consume_gold_refinery_var = 1 }
+                set_variable = { KAB_rotation_consume_tree_farm_var = 1 }
+                set_variable = { KAB_rotation_consume_quarry_var = 1 }
+                set_variable = { KAB_rotation_consume_trap_tower_var = 1 }
+                set_variable = { KAB_rotation_consume_track_layer_var = 1 }
+                set_variable = { KAB_rotation_consume_guardian_trap_var = 1 }
+                set_variable = { KAB_rotation_consume_lava_generator_var = 1 }
+                set_variable = { KAB_rotation_consume_precision_mechanism_factory_var = 1 }
+                set_variable = { KAB_rotation_consume_cloud_trolley_var = 1 }
 
-                # 維持フラグはディシジョン側で管理する
-                # if = {
-                #     limit = {
-                #         has_idea = KAB_create_production_level_1
-                #     }
-                #     set_country_flag = KAB_rotation_consume_plan_create_1_flag
-                # }
-                # if = {
-                #     limit = {
-                #         NOT = { has_idea = KAB_create_production_level_1 }
-                #     }
-                #     clr_country_flag = KAB_rotation_consume_plan_create_1_flag
-                # }
+                if = { limit = { has_country_flag = kab_slot_1_has_vertical_farm } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_vertical_farm_var } }
+                if = { limit = { has_country_flag = kab_slot_2_has_vertical_farm } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_vertical_farm_var } }
+                if = { limit = { has_country_flag = kab_slot_3_has_vertical_farm } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_vertical_farm_var } }
+                if = { limit = { has_country_flag = kab_slot_4_has_vertical_farm } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_vertical_farm_var } }
 
-                # if = {
-                #     limit = {
-                #         has_idea = KAB_create_production_level_2
-                #     }
-                #     set_country_flag = KAB_rotation_consume_plan_create_2_flag
-                # }
-                # if = {
-                #     limit = {
-                #         NOT = { has_idea = KAB_create_production_level_2 }
-                #     }
-                #     clr_country_flag = KAB_rotation_consume_plan_create_2_flag
-                # }
+                if = { limit = { has_country_flag = kab_slot_1_has_chocolate_factory } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_chocolate_factory_var } }
+                if = { limit = { has_country_flag = kab_slot_2_has_chocolate_factory } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_chocolate_factory_var } }
+                if = { limit = { has_country_flag = kab_slot_3_has_chocolate_factory } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_chocolate_factory_var } }
+                if = { limit = { has_country_flag = kab_slot_4_has_chocolate_factory } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_chocolate_factory_var } }
 
-                # if = {
-                #     limit = {
-                #         has_war = yes # 戦争中のみ動かしたいならこう
-                #     }
-                #     set_country_flag = KAB_rotation_consume_plan_create_3_flag
-                # }
-                # if = {
-                #     limit = {
-                #         has_war = no
-                #     }
-                #     clr_country_flag = KAB_rotation_consume_plan_create_3_flag
-                # }
-                # clr_country_flag = KAB_rotation_consume_plan_create_3_flag
+                if = { limit = { has_country_flag = kab_slot_1_has_iron_refinery } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_iron_refinery_var } }
+                if = { limit = { has_country_flag = kab_slot_2_has_iron_refinery } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_iron_refinery_var } }
+                if = { limit = { has_country_flag = kab_slot_3_has_iron_refinery } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_iron_refinery_var } }
+                if = { limit = { has_country_flag = kab_slot_4_has_iron_refinery } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_iron_refinery_var } }
 
-                if = {
-                    limit = {
-                        has_country_flag = KAB_rotation_consume_plan_create_1_flag
-                    }
-                    add_to_variable = {
-                        var = KAB_rotation_planned_consume_var
-                        value = 1
-                    }
-                }
-                if = {
-                    limit = {
-                        has_country_flag = KAB_rotation_consume_plan_create_2_flag
-                    }
-                    add_to_variable = {
-                        var = KAB_rotation_planned_consume_var
-                        value = 12
-                    }
-                }
+                if = { limit = { has_country_flag = kab_slot_1_has_gold_refinery } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_gold_refinery_var } }
+                if = { limit = { has_country_flag = kab_slot_2_has_gold_refinery } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_gold_refinery_var } }
+                if = { limit = { has_country_flag = kab_slot_3_has_gold_refinery } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_gold_refinery_var } }
+                if = { limit = { has_country_flag = kab_slot_4_has_gold_refinery } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_gold_refinery_var } }
+
+                if = { limit = { has_country_flag = kab_slot_1_has_quarry } add_to_variable = { var = KAB_rotation_consume_var value = KAB_rotation_consume_quarry_var } }
+                if = { limit = { has_country_flag = kab_slot_2_has_quarry } add_to_variable = { var = KAB_rotation_consume_var value = KAB_rotation_consume_quarry_var } }
+                if = { limit = { has_country_flag = kab_slot_3_has_quarry } add_to_variable = { var = KAB_rotation_consume_var value = KAB_rotation_consume_quarry_var } }
+                if = { limit = { has_country_flag = kab_slot_4_has_quarry } add_to_variable = { var = KAB_rotation_consume_var value = KAB_rotation_consume_quarry_var } }
+
+                if = { limit = { has_country_flag = kab_slot_1_has_tree_farm } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_tree_farm_var } }
+                if = { limit = { has_country_flag = kab_slot_2_has_tree_farm } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_tree_farm_var } }
+                if = { limit = { has_country_flag = kab_slot_3_has_tree_farm } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_tree_farm_var } }
+                if = { limit = { has_country_flag = kab_slot_4_has_tree_farm } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_tree_farm_var } }
+
+                if = { limit = { has_country_flag = kab_slot_1_has_trap_tower } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_trap_tower_var } }
+                if = { limit = { has_country_flag = kab_slot_2_has_trap_tower } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_trap_tower_var } }
+                if = { limit = { has_country_flag = kab_slot_3_has_trap_tower } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_trap_tower_var } }
+                if = { limit = { has_country_flag = kab_slot_4_has_trap_tower } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_trap_tower_var } }
+
+                if = { limit = { has_country_flag = kab_slot_1_has_track_layer } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_track_layer_var } }
+                if = { limit = { has_country_flag = kab_slot_2_has_track_layer } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_track_layer_var } }
+                if = { limit = { has_country_flag = kab_slot_3_has_track_layer } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_track_layer_var } }
+                if = { limit = { has_country_flag = kab_slot_4_has_track_layer } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_track_layer_var } }
+
+                if = { limit = { has_country_flag = kab_slot_1_has_guardian_trap } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_guardian_trap_var } }
+                if = { limit = { has_country_flag = kab_slot_2_has_guardian_trap } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_guardian_trap_var } }
+                if = { limit = { has_country_flag = kab_slot_3_has_guardian_trap } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_guardian_trap_var } }
+                if = { limit = { has_country_flag = kab_slot_4_has_guardian_trap } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_guardian_trap_var } }
+
+                if = { limit = { has_country_flag = kab_slot_1_has_lava_generator } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_lava_generator_var } }
+                if = { limit = { has_country_flag = kab_slot_2_has_lava_generator } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_lava_generator_var } }
+                if = { limit = { has_country_flag = kab_slot_3_has_lava_generator } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_lava_generator_var } }
+                if = { limit = { has_country_flag = kab_slot_4_has_lava_generator } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_lava_generator_var } }
+
+                if = { limit = { has_country_flag = kab_slot_1_has_precision_mechanism_factory } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_precision_mechanism_factory_var } }
+                if = { limit = { has_country_flag = kab_slot_2_has_precision_mechanism_factory } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_precision_mechanism_factory_var } }
+                if = { limit = { has_country_flag = kab_slot_3_has_precision_mechanism_factory } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_precision_mechanism_factory_var } }
+                if = { limit = { has_country_flag = kab_slot_4_has_precision_mechanism_factory } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_precision_mechanism_factory_var } }
+
+                if = { limit = { has_country_flag = kab_slot_1_has_cloud_trolley } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_cloud_trolley_var } }
+                if = { limit = { has_country_flag = kab_slot_2_has_cloud_trolley } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_cloud_trolley_var } }
+                if = { limit = { has_country_flag = kab_slot_3_has_cloud_trolley } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_cloud_trolley_var } }
+                if = { limit = { has_country_flag = kab_slot_4_has_cloud_trolley } add_to_variable = { var = KAB_rotation_planned_consume_var value = var:KAB_rotation_consume_cloud_trolley_var } }
+
                 set_variable = { # 表示する値を計算
                     KAB_rotation_net_var = var:KAB_rotation_var
                 }
@@ -198,257 +213,494 @@ on_actions = {
                     var = KAB_rotation_net_var
                     value = var:KAB_rotation_planned_consume_neg_var
                 }
-                # if = {
-                #     limit = {
-                #         has_country_flag = KAB_rotation_consume_plan_create_3_flag
-                #     }
-                #     add_to_variable = {
-                #         var = KAB_rotation_planned_consume_var
-                #         value = 8
-                #     }
-                # }
 
                 if = {
                     limit = {
-                        check_variable = {
-                            var:KAB_rotation_var > var:KAB_rotation_planned_consume_var
-                        }
+                        NOT = { check_variable = { var:KAB_rotation_planned_consume_var > var:KAB_rotation_var } }
                     }
                     clr_country_flag = KAB_rotation_var_insufficient_flag
 
+                    # 立体農場
+					if = {
+						limit = {
+							OR = {
+								has_country_flag = kab_slot_1_has_vertical_farm
+								has_country_flag = kab_slot_2_has_vertical_farm
+								has_country_flag = kab_slot_3_has_vertical_farm
+								has_country_flag = kab_slot_4_has_vertical_farm
+							}
+							NOT = { has_idea = KAB_create_vertical_farm }
+						}
+						add_ideas = KAB_create_vertical_farm
+					}
+                    if = {
+						limit = {
+							NOT = {
+								OR = {
+									has_country_flag = kab_slot_1_has_vertical_farm
+									has_country_flag = kab_slot_2_has_vertical_farm
+									has_country_flag = kab_slot_3_has_vertical_farm
+									has_country_flag = kab_slot_4_has_vertical_farm
+								}
+							}
+							has_idea = KAB_create_vertical_farm
+						}
+						remove_ideas = KAB_create_vertical_farm
+					}
+
+                    # チョコレート工場
+					if = {
+						limit = {
+							OR = {
+								has_country_flag = kab_slot_1_has_chocolate_factory
+								has_country_flag = kab_slot_2_has_chocolate_factory
+								has_country_flag = kab_slot_3_has_chocolate_factory
+								has_country_flag = kab_slot_4_has_chocolate_factory
+							}
+							NOT = { has_idea = KAB_create_chocolate_factory }
+						}
+						add_ideas = KAB_create_chocolate_factory
+					}
+                    if = {
+						limit = {
+							NOT = {
+								OR = {
+									has_country_flag = kab_slot_1_has_chocolate_factory
+									has_country_flag = kab_slot_2_has_chocolate_factory
+									has_country_flag = kab_slot_3_has_chocolate_factory
+									has_country_flag = kab_slot_4_has_chocolate_factory
+								}
+							}
+							has_idea = KAB_create_chocolate_factory
+						}
+						remove_ideas = KAB_create_chocolate_factory
+					}
+
+                    # 鉄精錬所
+					if = {
+						limit = {
+							OR = {
+								has_country_flag = kab_slot_1_has_iron_refinery
+								has_country_flag = kab_slot_2_has_iron_refinery
+								has_country_flag = kab_slot_3_has_iron_refinery
+								has_country_flag = kab_slot_4_has_iron_refinery
+							}
+							NOT = { has_idea = KAB_create_iron_refinery }
+						}
+						add_ideas = KAB_create_iron_refinery
+					}
+					if = {
+						limit = {
+							NOT = {
+								OR = {
+									has_country_flag = kab_slot_1_has_iron_refinery
+									has_country_flag = kab_slot_2_has_iron_refinery
+									has_country_flag = kab_slot_3_has_iron_refinery
+									has_country_flag = kab_slot_4_has_iron_refinery
+								}
+							}
+							has_idea = KAB_create_iron_refinery
+						}
+						remove_ideas = KAB_create_iron_refinery
+					}
+
+                    # 金精錬所
+					if = {
+						limit = {
+							OR = {
+								has_country_flag = kab_slot_1_has_gold_refinery
+								has_country_flag = kab_slot_2_has_gold_refinery
+								has_country_flag = kab_slot_3_has_gold_refinery
+								has_country_flag = kab_slot_4_has_gold_refinery
+							}
+							NOT = { has_idea = KAB_create_gold_refinery }
+						}
+						add_ideas = KAB_create_gold_refinery
+					}
+					if = {
+						limit = {
+							NOT = {
+								OR = {
+									has_country_flag = kab_slot_1_has_gold_refinery
+									has_country_flag = kab_slot_2_has_gold_refinery
+									has_country_flag = kab_slot_3_has_gold_refinery
+									has_country_flag = kab_slot_4_has_gold_refinery
+								}
+							}
+							has_idea = KAB_create_gold_refinery
+						}
+						remove_ideas = KAB_create_gold_refinery
+					}
+
+                    # クアーリー
                     if = {
                         limit = {
-                            has_country_flag = KAB_rotation_consume_plan_create_1_flag
-                            NOT = { has_dynamic_modifier = { modifier = KAB_rotation_consume_buff_create_1_dm } }
+                            OR = {
+                                has_country_flag = kab_slot_1_has_quarry
+                                has_country_flag = kab_slot_2_has_quarry
+                                has_country_flag = kab_slot_3_has_quarry
+                                has_country_flag = kab_slot_4_has_quarry
+                            }
+                            NOT = { has_idea = KAB_create_quarry }
                         }
-                        add_dynamic_modifier = {
-                            modifier = KAB_rotation_consume_buff_create_1_dm
-                            days = -1
-                        }
+                        add_ideas = KAB_create_quarry
                     }
                     if = {
                         limit = {
-                            NOT = { has_country_flag = KAB_rotation_consume_plan_create_1_flag }
-                            has_dynamic_modifier = { modifier = KAB_rotation_consume_buff_create_1_dm }
+                            NOT = {
+                                OR = {
+                                    has_country_flag = kab_slot_1_has_quarry
+                                    has_country_flag = kab_slot_2_has_quarry
+                                    has_country_flag = kab_slot_3_has_quarry
+                                    has_country_flag = kab_slot_4_has_quarry
+                                }
+                            }
+                            has_idea = KAB_create_quarry
                         }
-                        remove_dynamic_modifier = {
-                            modifier = KAB_rotation_consume_buff_create_1_dm
-                        }
+                        remove_ideas = KAB_create_quarry
                     }
 
+                    # 植林場
                     if = {
                         limit = {
-                            has_country_flag = KAB_rotation_consume_plan_create_2_flag
-                            NOT = { has_dynamic_modifier = { modifier = KAB_rotation_consume_buff_create_2_dm } }
+                            OR = {
+                                has_country_flag = kab_slot_1_has_tree_farm
+                                has_country_flag = kab_slot_2_has_tree_farm
+                                has_country_flag = kab_slot_3_has_tree_farm
+                                has_country_flag = kab_slot_4_has_tree_farm
+                            }
+                            NOT = { has_idea = KAB_create_tree_farm }
                         }
-                        add_dynamic_modifier = {
-                            modifier = KAB_rotation_consume_buff_create_2_dm
-                            days = -1
-                        }
+                        add_ideas = KAB_create_tree_farm
                     }
                     if = {
                         limit = {
-                            NOT = { has_country_flag = KAB_rotation_consume_plan_create_2_flag }
-                            has_dynamic_modifier = { modifier = KAB_rotation_consume_buff_create_2_dm }
+                            NOT = {
+                                OR = {
+                                    has_country_flag = kab_slot_1_has_tree_farm
+                                    has_country_flag = kab_slot_2_has_tree_farm
+                                    has_country_flag = kab_slot_3_has_tree_farm
+                                    has_country_flag = kab_slot_4_has_tree_farm
+                                }
+                            }
+                            has_idea = KAB_create_tree_farm
                         }
-                        remove_dynamic_modifier = {
-                            modifier = KAB_rotation_consume_buff_create_2_dm
-                        }
+                        remove_ideas = KAB_create_tree_farm
                     }
-                }
+
+                    # 天空トラップタワー
+                    if = {
+                        limit = {
+                            OR = {
+                                has_country_flag = kab_slot_1_has_trap_tower
+                                has_country_flag = kab_slot_2_has_trap_tower
+                                has_country_flag = kab_slot_3_has_trap_tower
+                                has_country_flag = kab_slot_4_has_trap_tower
+                            }
+                            NOT = { has_idea = KAB_create_trap_tower }
+                        }
+                        add_ideas = KAB_create_trap_tower
+                    }
+                    if = {
+                        limit = {
+                            NOT = {
+                                OR = {
+                                    has_country_flag = kab_slot_1_has_trap_tower
+                                    has_country_flag = kab_slot_2_has_trap_tower
+                                    has_country_flag = kab_slot_3_has_trap_tower
+                                    has_country_flag = kab_slot_4_has_trap_tower
+                                }
+                            }
+                            has_idea = KAB_create_trap_tower
+                        }
+                        remove_ideas = KAB_create_trap_tower
+                    }
+
+                    # 自走式線路敷設・掘削装置　「そして殺す」
+                    if = {
+                        limit = {
+                            OR = {
+                                has_country_flag = kab_slot_1_has_track_layer
+                                has_country_flag = kab_slot_2_has_track_layer
+                                has_country_flag = kab_slot_3_has_track_layer
+                                has_country_flag = kab_slot_4_has_track_layer
+                            }
+                            NOT = { has_idea = KAB_create_track_layer }
+                        }
+                        add_ideas = KAB_create_track_layer
+                    }
+                    if = {
+                        limit = {
+                            NOT = {
+                                OR = {
+                                    has_country_flag = kab_slot_1_has_track_layer
+                                    has_country_flag = kab_slot_2_has_track_layer
+                                    has_country_flag = kab_slot_3_has_track_layer
+                                    has_country_flag = kab_slot_4_has_track_layer
+                                }
+                            }
+                            has_idea = KAB_create_track_layer
+                        }
+                        remove_ideas = KAB_create_track_layer
+                    }
+
+                    # ガーディアントラップタワー
+                    if = {
+                        limit = {
+                            OR = {
+                                has_country_flag = kab_slot_1_has_guardian_trap
+                                has_country_flag = kab_slot_2_has_guardian_trap
+                                has_country_flag = kab_slot_3_has_guardian_trap
+                                has_country_flag = kab_slot_4_has_guardian_trap
+                            }
+                            NOT = { has_idea = KAB_create_guardian_trap }
+                        }
+                        add_ideas = KAB_create_guardian_trap
+                    }
+                    if = {
+                        limit = {
+                            NOT = {
+                                OR = {
+                                    has_country_flag = kab_slot_1_has_guardian_trap
+                                    has_country_flag = kab_slot_2_has_guardian_trap
+                                    has_country_flag = kab_slot_3_has_guardian_trap
+                                    has_country_flag = kab_slot_4_has_guardian_trap
+                                }
+                            }
+                            has_idea = KAB_create_guardian_trap
+                        }
+                        remove_ideas = KAB_create_guardian_trap
+                    }
+
+                    # 溶岩製造所
+                    if = {
+                        limit = {
+                            OR = {
+                                has_country_flag = kab_slot_1_has_lava_generator
+                                has_country_flag = kab_slot_2_has_lava_generator
+                                has_country_flag = kab_slot_3_has_lava_generator
+                                has_country_flag = kab_slot_4_has_lava_generator
+                            }
+                            NOT = { has_idea = KAB_create_lava_generator }
+                        }
+                        add_ideas = KAB_create_lava_generator
+                    }
+                    if = {
+                        limit = {
+                            NOT = {
+                                OR = {
+                                    has_country_flag = kab_slot_1_has_lava_generator
+                                    has_country_flag = kab_slot_2_has_lava_generator
+                                    has_country_flag = kab_slot_3_has_lava_generator
+                                    has_country_flag = kab_slot_4_has_lava_generator
+                                }
+                            }
+                            has_idea = KAB_create_lava_generator
+                        }
+                        remove_ideas = KAB_create_lava_generator
+                    }
+
+                    # 精密加工場
+                    if = {
+                        limit = {
+                            OR = {
+                                has_country_flag = kab_slot_1_has_precision_mechanism_factory
+                                has_country_flag = kab_slot_2_has_precision_mechanism_factory
+                                has_country_flag = kab_slot_3_has_precision_mechanism_factory
+                                has_country_flag = kab_slot_4_has_precision_mechanism_factory
+                            }
+                            NOT = { has_idea = KAB_create_precision_mechanism_factory }
+                        }
+                        add_ideas = KAB_create_precision_mechanism_factory
+                    }
+                    if = {
+                        limit = {
+                            NOT = {
+                                OR = {
+                                    has_country_flag = kab_slot_1_has_precision_mechanism_factory
+                                    has_country_flag = kab_slot_2_has_precision_mechanism_factory
+                                    has_country_flag = kab_slot_3_has_precision_mechanism_factory
+                                    has_country_flag = kab_slot_4_has_precision_mechanism_factory
+                                }
+                            }
+                            has_idea = KAB_create_precision_mechanism_factory
+                        }
+                        remove_ideas = KAB_create_precision_mechanism_factory
+                    }
+
+                    # 雲トロッコ
+                    if = {
+                        limit = {
+                            OR = {
+                                has_country_flag = kab_slot_1_has_cloud_trolley
+                                has_country_flag = kab_slot_2_has_cloud_trolley
+                                has_country_flag = kab_slot_3_has_cloud_trolley
+                                has_country_flag = kab_slot_4_has_cloud_trolley
+                            }
+                            NOT = { has_idea = KAB_create_cloud_trolley }
+                        }
+                        add_ideas = KAB_create_cloud_trolley
+                    }
+                    if = {
+                        limit = {
+                            NOT = {
+                                OR = {
+                                    has_country_flag = kab_slot_1_has_cloud_trolley
+                                    has_country_flag = kab_slot_2_has_cloud_trolley
+                                    has_country_flag = kab_slot_3_has_cloud_trolley
+                                    has_country_flag = kab_slot_4_has_cloud_trolley
+                                }
+                            }
+                            has_idea = KAB_create_cloud_trolley
+                        }
+                        remove_ideas = KAB_create_cloud_trolley
+                    }
+				}
 
                 if = {
                     limit = {
-                        check_variable = {
-                            var:KAB_rotation_var < var:KAB_rotation_planned_consume_var
-                        }
+                        check_variable = { var:KAB_rotation_planned_consume_var > var:KAB_rotation_var }
                     }
-                    set_country_flag = KAB_rotation_var_insufficient_flag
+					set_country_flag = KAB_rotation_var_insufficient_flag
+					if = {
+						limit = {
+							has_idea = KAB_create_vertical_farm
+						}
+						remove_ideas = KAB_create_vertical_farm
+					}
+					if = {
+						limit = {
+							has_idea = KAB_create_chocolate_factory
+						}
+						remove_ideas = KAB_create_chocolate_factory
+					}
+					if = {
+						limit = {
+							has_idea = KAB_create_iron_refinery
+						}
+						remove_ideas = KAB_create_iron_refinery
+					}
+					if = {
+						limit = {
+							has_idea = KAB_create_gold_refinery
+						}
+						remove_ideas = KAB_create_gold_refinery
+					}
                     if = {
                         limit = {
-                            has_dynamic_modifier = { modifier = KAB_rotation_consume_buff_create_1_dm }
+                            has_idea = KAB_create_quarry
                         }
-                        remove_dynamic_modifier = {
-                            modifier = KAB_rotation_consume_buff_create_1_dm
-                        }
+                        remove_ideas = KAB_create_quarry
                     }
                     if = {
                         limit = {
-                            has_dynamic_modifier = { modifier = KAB_rotation_consume_buff_create_2_dm }
+                            has_idea = KAB_create_tree_farm
                         }
-                        remove_dynamic_modifier = {
-                            modifier = KAB_rotation_consume_buff_create_2_dm
-                        }
+                        remove_ideas = KAB_create_tree_farm
                     }
                     if = {
                         limit = {
-                            has_dynamic_modifier = { modifier = KAB_rotation_consume_buff_create_3_dm }
+                            has_idea = KAB_create_trap_tower
                         }
-                        remove_dynamic_modifier = {
-                            modifier = KAB_rotation_consume_buff_create_3_dm
+                        remove_ideas = KAB_create_trap_tower
+                    }
+                    if = {
+                        limit = {
+                            has_idea = KAB_create_track_layer
                         }
+                        remove_ideas = KAB_create_track_layer
+                    }
+                    if = {
+                        limit = {
+                            has_idea = KAB_create_guardian_trap
+                        }
+                        remove_ideas = KAB_create_guardian_trap
+                    }
+                    if = {
+                        limit = {
+                            has_idea = KAB_create_lava_generator
+                        }
+                        remove_ideas = KAB_create_lava_generator
+                    }
+                    if = {
+                        limit = {
+                            has_idea = KAB_create_precision_mechanism_factory
+                        }
+                        remove_ideas = KAB_create_precision_mechanism_factory
+                    }
+                    if = {
+                        limit = {
+                            has_idea = KAB_create_cloud_trolley
+                        }
+                        remove_ideas = KAB_create_cloud_trolley
                     }
                 }
             }
         }
     }
 
-    on_weekly_KAB = {
-        effect = {
-            if = {
-                limit = {
-                    has_country_flag = kab_has_vertical_farm
-                    NOT = { has_dynamic_modifier = { modifier = KAB_create_vertical_farm_dm } }
-                }
-                add_dynamic_modifier = {
-                    modifier = KAB_create_vertical_farm_dm
-                    days = -1
-                }
-            }
-            if = {
-                limit = {
-                    NOT = { has_country_flag = kab_has_vertical_farm }
-                    has_dynamic_modifier = { modifier = KAB_create_vertical_farm_dm }
-                }
-                remove_dynamic_modifier = {
-                    modifier = KAB_create_vertical_farm_dm
-                }
-            }
-            if = {
-                limit = {
-                    has_country_flag = kab_has_vertical_farm
-                    has_idea = The_Fruit_of_Grisaia
-                }
-                remove_ideas = The_Fruit_of_Grisaia
-            }
-
-            if = {
-                limit = {
-                    has_country_flag = kab_has_chocolate_factory
-                    NOT = { has_dynamic_modifier = { modifier = KAB_create_chocolate_factory_dm } }
-                }
-                add_dynamic_modifier = {
-                    modifier = KAB_create_chocolate_factory_dm
-                    days = -1
-                }
-            }
-            if = {
-                limit = {
-                    NOT = { has_country_flag = kab_has_chocolate_factory }
-                    has_dynamic_modifier = { modifier = KAB_create_chocolate_factory_dm }
-                }
-                remove_dynamic_modifier = {
-                    modifier = KAB_create_chocolate_factory_dm
-                }
-            }
-            if = {
-                limit = {
-                    has_country_flag = kab_has_chocolate_factory
-                    has_idea = Key_of_the_Kings_Law
-                }
-                remove_ideas = Key_of_the_Kings_Law
-            }
-
-            if = {
-                limit = {
-                    has_country_flag = kab_has_iron_refinery
-                    NOT = { has_dynamic_modifier = { modifier = KAB_create_iron_refinery_dm } }
-                }
-                add_dynamic_modifier = {
-                    modifier = KAB_create_iron_refinery_dm
-                    days = -1
-                }
-            }
-            if = {
-                limit = {
-                    NOT = { has_country_flag = kab_has_iron_refinery }
-                    has_dynamic_modifier = { modifier = KAB_create_iron_refinery_dm }
-                }
-                remove_dynamic_modifier = {
-                    modifier = KAB_create_iron_refinery_dm
-                }
-            }
-
-            if = {
-                limit = {
-                    has_country_flag = kab_has_gold_refinery
-                    NOT = { has_dynamic_modifier = { modifier = KAB_create_gold_refinery_dm } }
-                }
-                add_dynamic_modifier = {
-                    modifier = KAB_create_gold_refinery_dm
-                    days = -1
-                }
-            }
-            if = {
-                limit = {
-                    NOT = { has_country_flag = kab_has_gold_refinery }
-                    has_dynamic_modifier = { modifier = KAB_create_gold_refinery_dm }
-                }
-                remove_dynamic_modifier = {
-                    modifier = KAB_create_gold_refinery_dm
-                }
-            }
-
-            if = { ## 0に落とす
-                limit = { check_variable = { var:num_equipment@KAB_blaze_cake_product < 10 }}
-                if = {
-                    limit = { OR = {
-                        has_idea = KAB_create_production_level_1
-                        has_idea = KAB_create_production_level_2
-                    }}
-                    country_event = { id = create.000 }
-                }
-                remove_ideas = KAB_create_production_level_1
-                remove_ideas = KAB_create_production_level_2
-                add_ideas = KAB_create_production_level_0
-            }
-            if = { # 1にする
-                limit = {
-                    check_variable = { var:num_equipment@KAB_blaze_cake_product > 9 }
-                    check_variable = { var:num_equipment@KAB_blaze_cake_product < 20 }
-                    NOT = { has_idea = KAB_create_production_level_1 }
-                }
-                if = { ### 昇格
-                    limit = {
-                        has_idea = KAB_create_production_level_0
-                    }
-                    country_event = { id = create.001 }
-                }
-                if = { ### 降格
-                    limit = {
-                        has_idea = KAB_create_production_level_2
-                    }
-                    country_event = { id = create.002 }
-                }
-                remove_ideas = KAB_create_production_level_0
-                remove_ideas = KAB_create_production_level_2
-                add_ideas = KAB_create_production_level_1
-            }
-            if = { # 2にする
-                limit = {
-                    check_variable = { var:num_equipment@KAB_blaze_cake_product > 19 }
-                    check_variable = { var:num_equipment@KAB_blaze_cake_product < 50 }
-                    NOT = { has_idea = KAB_create_production_level_2 }
-                }
-                country_event = { id = create.003 }
-                remove_ideas = KAB_create_production_level_0
-                remove_ideas = KAB_create_production_level_1
-                add_ideas = KAB_create_production_level_2
-            }
-            if = { # 週毎に減らす
-                limit = { has_idea = KAB_create_production_level_1 }
-                add_equipment_to_stockpile = {
-                    type = KAB_blaze_cake_product
-                    amount = -10
-                }
-            }
-            if = {
-                limit = { has_idea = KAB_create_production_level_2 }
-                add_equipment_to_stockpile = {
-                    type = KAB_blaze_cake_product
-                    amount = -20
-                }
-            }
-        }
-    }
+    # on_weekly_KAB = {
+    #     effect = {
+    #         if = { ## 0に落とす
+    #             limit = { check_variable = { var:num_equipment@KAB_blaze_cake_product < 10 }}
+    #             if = {
+    #                 limit = { OR = {
+    #                     has_idea = KAB_create_production_level_1
+    #                     has_idea = KAB_create_production_level_2
+    #                 }}
+    #                 country_event = { id = create.000 }
+    #             }
+    #             remove_ideas = KAB_create_production_level_1
+    #             remove_ideas = KAB_create_production_level_2
+    #             add_ideas = KAB_create_production_level_0
+    #         }
+    #         if = { # 1にする
+    #             limit = {
+    #                 check_variable = { var:num_equipment@KAB_blaze_cake_product > 9 }
+    #                 check_variable = { var:num_equipment@KAB_blaze_cake_product < 20 }
+    #                 NOT = { has_idea = KAB_create_production_level_1 }
+    #             }
+    #             if = { ### 昇格
+    #                 limit = {
+    #                     has_idea = KAB_create_production_level_0
+    #                 }
+    #                 country_event = { id = create.001 }
+    #             }
+    #             if = { ### 降格
+    #                 limit = {
+    #                     has_idea = KAB_create_production_level_2
+    #                 }
+    #                 country_event = { id = create.002 }
+    #             }
+    #             remove_ideas = KAB_create_production_level_0
+    #             remove_ideas = KAB_create_production_level_2
+    #             add_ideas = KAB_create_production_level_1
+    #         }
+    #         if = { # 2にする
+    #             limit = {
+    #                 check_variable = { var:num_equipment@KAB_blaze_cake_product > 19 }
+    #                 check_variable = { var:num_equipment@KAB_blaze_cake_product < 50 }
+    #                 NOT = { has_idea = KAB_create_production_level_2 }
+    #             }
+    #             country_event = { id = create.003 }
+    #             remove_ideas = KAB_create_production_level_0
+    #             remove_ideas = KAB_create_production_level_1
+    #             add_ideas = KAB_create_production_level_2
+    #         }
+    #         if = { # 週毎に減らす
+    #             limit = { has_idea = KAB_create_production_level_1 }
+    #             add_equipment_to_stockpile = {
+    #                 type = KAB_blaze_cake_product
+    #                 amount = -10
+    #             }
+    #         }
+    #         if = {
+    #             limit = { has_idea = KAB_create_production_level_2 }
+    #             add_equipment_to_stockpile = {
+    #                 type = KAB_blaze_cake_product
+    #                 amount = -20
+    #             }
+    #         }
+    #     }
+    # }
 }

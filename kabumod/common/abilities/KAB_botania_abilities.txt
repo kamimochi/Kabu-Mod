@@ -1,0 +1,54 @@
+ability = {
+	arcanus_magic = {
+		name = ABILITY_ARCANUS_MAGIC
+		desc = ABILITY_ARCANUS_MAGIC_DESC
+
+		sound_effect = command_power_ability_offensive
+
+		type = army_leader
+
+		allowed = {
+			always = yes
+		}
+
+		cost = 0
+		duration = 168
+		cooldown = 20
+
+		one_time_effect = {
+			if = {
+				limit = {
+					check_variable = { KAB_mana_var > 29 }
+				}
+				subtract_from_variable = {
+					amount = 30
+					variable = KAB_mana_var
+				}
+			}
+			else = {
+				add_timed_unit_leader_trait = {
+					trait = wounded
+					days = 30
+				}
+				add_timed_unit_leader_trait = {
+					trait = sick
+					days = 30
+				}
+				add_timed_unit_leader_trait = {
+					trait = disgruntled
+					days = 30
+				}
+				add_timed_unit_leader_trait = {
+					trait = reassigned
+					days = 30
+				}
+			}
+		}
+
+		unit_modifiers = {
+			army_defence_factor = 5
+			army_attack_factor = 5
+			terrain_penalty_reduction = 1
+		}
+	}
+}

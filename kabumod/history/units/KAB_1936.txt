@@ -1,0 +1,32 @@
+﻿division_template = {
+	name = "Huncheng Lu" 		# Manchurian Army Mixed Brigade: 1 infantry regiment, 1 cavalry regiment, 1 artillery squadron
+	division_names_group = MAN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		cavalry  = { x = 1 y = 0 }
+		cavalry  = { x = 1 y = 1 }
+		cavalry  = { x = 1 y = 2 }
+	}
+	support = {
+		artillery = { x = 0 y = 0 }
+	}
+}
+
+
+##### OOB #####
+units = {
+
+	division = {
+		name = "Jing'an Jun" # Mixed Japanese-Manchurian force
+		location = 12652
+		division_template = "Huncheng Lu"
+		force_equipment_variants = { infantry_equipment_0 = { owner = JAP } }
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.5
+	}
+}
+
+
+########## STARTING PRODUCTION ##########
